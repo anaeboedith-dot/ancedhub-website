@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { NewsletterForm } from "@/components/Forms";
+import InsightsGrid from "@/components/InsightsGrid";
+import { PageHero } from "@/components/ui";
+import { getPosts } from "@/lib/data";
+import { POST_CATEGORIES } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Insights",
+  description: "Practical reads for business owners on automation, operations and websites.",
+};
+
+export default async function Insights() {
+  const posts = await getPosts();
+  const featured = posts.find((p) => p.category === "Guides") ?? posts[0];
+  const cats = POST_CATEGORIES.filter((c) => posts.some((p) => p.category === c));
+  return (
+    <>
+      <PageHero eyebrow="Insights" title="Is your team busy, or is it productive?"
+        lead="Practical reads for business owners on automation, operations and websites. No jargon, and every piece ends with something you can act on this week." />
+
+      {featured && (
+        <section className="px-[5%] pt-[72px]">
+          <Link href={`/insights/${featured.slug}`} className="wrap card flex flex-wrap overflow-hidden no-underline transition-shadow hover:shadow-[0_18px_40px_rgba(4,32,77,0.10)]">
+            <div className="flex min-h-[280px] min-w-0 flex-[1_1_460px] flex-col justify-center gap-3.5 bg-soft p-[clamp(28px,4vw,44px)]">
+              <span className="chip self-start bg-gold text-navy">Featured</span>
+              <span className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight text-navy">{featured.title}</span>
+              <span className="text-base leading-relaxed text-muted">{featured.excerpt}</span>
+              <span className="text-sm font-semibold text-subtle">{featured.category} · {featured.read_minutes} min read</span>
+            </div>
+            <div className="flex min-w-0 flex-[1_1_380px] flex-col justify-center gap-3 bg-navy p-[clamp(28px,4vw,44px)]">
+              {["Does it happen every week?", "Does it follow the same steps?", "Does it cost you when it is late?", "Does it pull a skilled person off real work?"].map((q, i) => (
+                <span key={q} className="flex items-center gap-3.5 rounded-xl border border-navy-line bg-navy-2 px-4 py-3.5 text-[15px] font-semibold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-[13px] font-extrabold text-navy">{i + 1}</span>{q}
+                </span>
+              ))}
+            </div>
+          </Link>
+        </section>
+      )}
+
+      <section className="px-[5%] pb-24 pt-16">
+        <div className="wrap">
+          {posts.length ? <InsightsGrid posts={posts} categories={cats} /> : <p className="text-muted">New articles are on the way.</p>}
+        </div>
+      </section>
+
+      <section className="px-[5%] pb-[104px]">
+        <div className="wrap flex flex-wrap items-center justify-between gap-7 rounded-[28px] border border-gold bg-cream px-[5%] py-12">
+          <div className="min-w-0 flex-[1_1_440px]">
+            <h2 className="text-[clamp(26px,2.8vw,32px)] font-extrabold leading-tight text-navy">One useful idea, once a month.</h2>
+            <p className="mt-2.5 text-base text-muted">New guides and real results, straight to your inbox. Unsubscribe any time.</p>
+          </div>
+          <NewsletterForm />
+        </div>
+      </section>
+    </>
+  );
+}

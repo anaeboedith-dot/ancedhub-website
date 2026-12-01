@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy policy", description: "How Ancedhub Digital collects, uses and protects your information." };
+
+export default function Privacy() {
+  return (
+    <article className="px-[5%] pb-24 pt-16">
+      <div className="prose-site mx-auto max-w-[760px]">
+        <p className="eyebrow">Last updated 2 December 2026</p>
+        <h1 className="h1-page !mt-3 text-navy">Privacy policy</h1>
+        <p>Ancedhub Digital (&quot;we&quot;, &quot;us&quot;) runs this website. This policy explains what information we collect through it, why, and the choices you have. We are based in Doha, Qatar, and registered in Nigeria (CAC Business Name No. 9889985).</p>
+        <h2>What we collect</h2>
+        <ul>
+          <li>Details you give us in a form: your name, business name, email, WhatsApp number, type of business and your message.</li>
+          <li>The time you choose when you book a review.</li>
+          <li>The numbers you enter in the cost check, if you ask us to email you the breakdown.</li>
+          <li>Your email address, if you subscribe to our newsletter.</li>
+          <li>Basic, privacy-friendly visit statistics with no advertising cookies.</li>
+        </ul>
+        <h2>How we use it</h2>
+        <ul>
+          <li>To reply to you, arrange and hold your review call, and send the breakdown or information you asked for.</li>
+          <li>To send our newsletter, only if you subscribed. Every email has a way to unsubscribe.</li>
+          <li>To understand which pages help visitors, so we can improve the site.</li>
+        </ul>
+        <p>We do not sell your information, and we do not use it for anything you did not ask for.</p>
+        <h2>Where it is stored</h2>
+        <p>Your information is stored in a secured database with access limited to our team. We use trusted service providers to host the site, store data and send email, and they process it only on our instructions.</p>
+        <h2>How long we keep it</h2>
+        <p>We keep enquiry and booking details for as long as we are in contact with you and for up to two years after, unless you ask us to delete them sooner.</p>
+        <h2>Your choices</h2>
+        <p>You can ask to see, correct or delete the information we hold about you, or stop receiving emails, at any time. Write to <a href="mailto:hello@ancedhub.com">hello@ancedhub.com</a> and we will respond within 30 days.</p>
+        <h2>Changes</h2>
+        <p>If we change this policy, we will update the date at the top of this page.</p>
+      </div>
+    </article>
+  );
+}

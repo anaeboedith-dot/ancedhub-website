@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getPost } from "@/lib/data";
+import { renderMarkdown } from "@/lib/markdown";
+import { SITE } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = await getPost((await params).slug);
+  if (!p) return { title: "Article not found" };
+  return { title: p.title, description: p.excerpt, openGraph: { type: "article", title: p.title, description: p.excerpt } };
+}
+
+export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
+  const p = await getPost((await params).slug);
+  if (!p) notFound();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.title,
+    description: p.excerpt,
+    datePublished: p.published_at,
+    dateModified: p.updated_at,
+    author: { "@type": "Person", name: "Edith Anaebo" },
+    publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/icon.png` } },
+    mainEntityOfPage: `${SITE.url}/insights/${p.slug}`,
+  };
+  return (
+    <article className="px-[5%] pb-[88px] pt-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <div className="mx-auto max-w-[760px]">
+        <Link href="/insights" className="link text-[14.5px]">Back to Insights</Link>
+        <p className="eyebrow mt-7">{p.category} · {p.read_minutes} min read</p>
+        <h1 className="h1-page mt-3 text-navy">{p.title}</h1>
+        <p className="mt-4.5 text-[20px] leading-relaxed text-muted">{p.excerpt}</p>
+        <div className="mt-7 flex items-center gap-3 border-b border-line pb-7">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy font-extrabold text-gold" aria-hidden="true">EA</span>
+          <div>
+            <p className="text-[15px] font-bold text-navy">Edith Anaebo</p>
+            <p className="mt-0.5 text-[13.5px] text-subtle">
+              Business Automation Consultant
+              {p.published_at && <> · {new Date(p.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</>}
+            </p>
+          </div>
+        </div>
+        <div className="prose-site mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-[22px] bg-navy p-9">
+          <p className="flex-[1_1_360px] text-[22px] font-bold leading-snug text-white">Want help finding your first process? We will map it with you in 30 minutes.</p>
+          <Link href="/book" className="btn btn-gold">Book a free review</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
