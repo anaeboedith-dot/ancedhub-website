@@ -1,6 +1,8 @@
 import Link from "next/link";
 import LiveFeed from "@/components/LiveFeed";
-import { getSettings, getTestimonials } from "@/lib/data";
+import NextSlot from "@/components/NextSlot";
+import { buildDays } from "@/lib/availability";
+import { getSettings, getTakenSlots, getTestimonials } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +22,12 @@ const PILLARS = [
 ];
 
 export default async function Home() {
-  const [{ stats }, testimonials] = await Promise.all([getSettings(), getTestimonials().catch(() => [])]);
+  const [{ stats, availability }, testimonials, taken] = await Promise.all([
+    getSettings(),
+    getTestimonials().catch(() => []),
+    getTakenSlots(21).catch(() => [] as string[]),
+  ]);
+  const nextSlot = buildDays(availability, taken, 14)[0]?.slots[0]?.iso ?? null;
   return (
     <>
       <section className="bg-navy px-[5%] pb-24 pt-[72px]">
@@ -37,6 +44,7 @@ export default async function Home() {
               <Link href="/book" className="btn btn-gold">Book a free review</Link>
               <Link href="/demos" className="btn btn-ghost-light">See a live demo</Link>
             </div>
+            <NextSlot iso={nextSlot} />
           </div>
           <LiveFeed />
         </div>
