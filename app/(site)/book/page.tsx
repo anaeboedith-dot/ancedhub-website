@@ -39,7 +39,7 @@ export default async function Book() {
           <div className="min-w-0 flex-[1_1_360px]">
             <p className="eyebrow-light">Not ready to book?</p>
             <h2 className="mt-3 text-[clamp(28px,3vw,34px)] font-extrabold leading-tight text-white">See what manual work costs you every month.</h2>
-            <p className="mt-3.5 text-base leading-relaxed text-mist-2">Use rough weekly numbers in your own currency. Leave your email and we send the breakdown with the one process we would fix first.</p>
+            <p className="mt-3.5 text-base leading-relaxed text-mist-2">This calculator shows what doing the work by hand already costs your business, not what we charge. Use rough weekly numbers in your own currency, then leave your email for the breakdown and the one process we would fix first.</p>
           </div>
           <CostCalculator />
         </div>

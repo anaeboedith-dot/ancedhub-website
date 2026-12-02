@@ -30,7 +30,7 @@ export default function SiteFooter({ contact }: { contact: Contact }) {
           <div className="flex flex-col gap-2.5">
             <span className="font-bold text-white">Get started</span>
             <Link className={linkCls} href="/book">Book a free review</Link>
-            <Link className={linkCls} href="/book#cost-check">Cost check</Link>
+            <Link className={linkCls} href="/book#cost-check">Manual work cost calculator</Link>
             <a className={linkCls} href={contact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
           <div className="flex flex-col gap-2.5">

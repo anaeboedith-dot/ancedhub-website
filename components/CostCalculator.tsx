@@ -16,12 +16,17 @@ export default function CostCalculator() {
   const [vals, setVals] = useState<Record<string, number>>({ hours: 20, rate: 25, lost: 6, sale: 300 });
   const [currency, setCurrency] = useState("USD");
   const [state, action, pending] = useActionState<ActionResult, FormData>(submitCostCheck, { ok: false });
-  const total = Math.round((vals.hours * vals.rate + vals.lost * vals.sale) * 4);
+  const staffCost = Math.round(vals.hours * vals.rate * 4);
+  const lostSales = Math.round(vals.lost * vals.sale * 4);
+  const total = staffCost + lostSales;
   const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
 
   return (
     <form action={action} className="relative min-w-0 flex-[1_1_460px] rounded-[18px] bg-white p-[clamp(20px,3vw,28px)]">
       <Honeypot />
+      <p className="mb-4 rounded-lg bg-soft px-3.5 py-2.5 text-[13.5px] leading-relaxed text-muted">
+        <span className="font-bold text-navy">Your numbers, not our prices.</span> Enter what your team does by hand today, and see what it costs your business each month.
+      </p>
       <div className="grid gap-3.5 sm:grid-cols-2">
         {FIELDS.map((f) => (
           <label key={f.name} className="field-label text-[13.5px]">{f.label}
@@ -35,9 +40,16 @@ export default function CostCalculator() {
           </select>
         </label>
       </div>
-      <div className="mt-4.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold bg-cream p-4" aria-live="polite">
-        <span className="text-[15px] font-semibold text-navy">Monthly cost of staying manual</span>
-        <span className="text-[28px] font-extrabold text-navy">{fmt(total)}</span>
+      <div className="mt-4.5 rounded-xl border border-gold bg-cream p-4" aria-live="polite">
+        <div className="grid gap-1.5 text-[14px] text-muted">
+          <div className="flex justify-between gap-3"><span>Staff time spent on repeat work</span><span className="font-semibold text-navy">{fmt(staffCost)}</span></div>
+          <div className="flex justify-between gap-3"><span>Sales lost to missed enquiries and no-shows</span><span className="font-semibold text-navy">{fmt(lostSales)}</span></div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-gold/50 pt-3">
+          <span className="text-[15px] font-semibold text-navy">What manual work costs you each month</span>
+          <span className="text-[28px] font-extrabold text-navy">{fmt(total)}</span>
+        </div>
+        <p className="mt-2 text-[12.5px] text-muted">This is what you lose today by doing things by hand. It is not our fee. You get a fixed quote only after the free review.</p>
       </div>
 
       {state.ok ? (

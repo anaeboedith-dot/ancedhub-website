@@ -140,7 +140,7 @@ export default async function Home() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/book" className="btn btn-navy">Book my free review</Link>
-            <Link href="/book#cost-check" className="btn btn-ghost">Check my cost first</Link>
+            <Link href="/book#cost-check" className="btn btn-ghost">See what manual work costs you</Link>
           </div>
         </div>
       </section>
