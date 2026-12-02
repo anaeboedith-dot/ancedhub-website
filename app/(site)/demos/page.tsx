@@ -50,7 +50,7 @@ export default function Demos() {
             <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {FEATURES.map((f) => <li key={f} className="flex gap-2.5 text-[15px]"><Check />{f}</li>)}
             </ul>
-            <Link href="/book" className="btn btn-navy mt-8">Book a live walkthrough</Link>
+            <Link href="/book" className="btn btn-navy mt-8">Book a free review</Link>
           </div>
           <div className="min-w-0 flex-[1_1_520px] rounded-[22px] border border-line bg-soft p-5">
             <div className="overflow-hidden rounded-[14px] border border-line bg-white">
@@ -82,12 +82,12 @@ export default function Demos() {
                 </li>
               ))}
             </ol>
-            <Link href="/book" className="link mt-8 inline-block">Request a walkthrough</Link>
+            <Link href="/book" className="link mt-8 inline-block">Book a free review</Link>
           </div>
         </section>
       ))}
 
-      <CtaBand title="Want to see one of these built around your business?" lead="Book a free 30-minute review and we will map it to your process." />
+      <CtaBand title="Want to see one of these built around your business?" lead="Book your free 30-minute review and we will map it to your process." />
     </>
   );
 }

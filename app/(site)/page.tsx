@@ -34,7 +34,7 @@ export default async function Home() {
               We replace that manual work with systems that answer enquiries, book appointments, send reminders and follow up on their own, and build websites that bring the customers in, so your team is no longer overworked.
             </p>
             <div className="mt-9 flex flex-wrap gap-3.5">
-              <Link href="/book" className="btn btn-gold">Book a free 30-minute review</Link>
+              <Link href="/book" className="btn btn-gold">Book a free review</Link>
               <Link href="/demos" className="btn btn-ghost-light">See a live demo</Link>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default async function Home() {
             <p className="mt-3.5 text-[17px] leading-relaxed text-muted">A free 30-minute review. You leave with a map of where your team&apos;s time goes and the first process to automate.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/book" className="btn btn-navy">Book my free review</Link>
+            <Link href="/book" className="btn btn-navy">Book a free review</Link>
             <Link href="/book#cost-check" className="btn btn-ghost">See what manual work costs you</Link>
           </div>
         </div>

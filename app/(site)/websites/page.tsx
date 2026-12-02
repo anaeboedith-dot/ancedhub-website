@@ -37,7 +37,7 @@ export default async function Websites() {
     <>
       <PageHero eyebrow="Websites" title="Does your website bring you work, or just sit there?"
         lead="We build premium websites with their own admin dashboard, lead inbox and online booking, so the site captures customers and you run it without calling a developer.">
-        <Link href="/book" className="btn btn-gold mt-8">Talk about your website</Link>
+        <Link href="/book" className="btn btn-gold mt-8">Book a free review</Link>
       </PageHero>
 
       <section className="section">

@@ -35,7 +35,7 @@ export default function About() {
             <p className="mt-4 text-[17px] leading-[1.7]">
               I bring a strong grounding in data privacy, so every system is built to protect your customers&apos; information. And more than a decade managing institutional accounts in banking taught me how much accuracy and follow-through matter when money and trust are involved.
             </p>
-            <Link href="/book" className="btn btn-navy mt-7">Book a review with Edith</Link>
+            <Link href="/book" className="btn btn-navy mt-7">Book a free review</Link>
           </div>
         </div>
       </section>
@@ -52,7 +52,7 @@ export default function About() {
       </section>
 
       <div className="pt-[104px]">
-        <CtaBand title="Working with businesses worldwide, wherever your team is." lead="Registered in Nigeria, CAC Business Name No. 9889985." primary={{ label: "Start with a free review", href: "/book" }} />
+        <CtaBand title="Working with businesses worldwide, wherever your team is." lead="Registered in Nigeria, CAC Business Name No. 9889985." primary={{ label: "Book a free review", href: "/book" }} />
       </div>
     </>
   );
