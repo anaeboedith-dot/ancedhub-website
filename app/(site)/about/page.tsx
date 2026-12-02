@@ -52,7 +52,7 @@ export default function About() {
       </section>
 
       <div className="pt-[104px]">
-        <CtaBand title="Based in Doha. Working with businesses in Qatar, Nigeria and beyond." lead="Registered in Nigeria, CAC Business Name No. 9889985." primary={{ label: "Start with a free review", href: "/book" }} />
+        <CtaBand title="Working with businesses worldwide, wherever your team is." lead="Registered in Nigeria, CAC Business Name No. 9889985." primary={{ label: "Start with a free review", href: "/book" }} />
       </div>
     </>
   );

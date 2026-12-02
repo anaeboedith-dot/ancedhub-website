@@ -9,6 +9,7 @@ export const SITE = {
 };
 
 export const NAV = [
+  { label: "Home", href: "/" },
   { label: "Solutions", href: "/solutions" },
   { label: "Live demos", href: "/demos" },
   { label: "Our work", href: "/work" },
@@ -72,7 +73,7 @@ export const LEAD_STAGES = ["New", "Contacted", "Review booked", "Proposal sent"
 export const LEAD_SOURCES = ["Website form", "Book a review", "Cost check", "Newsletter", "Webinar", "LinkedIn", "WhatsApp", "Referral", "Other"] as const;
 export const BOOKING_STATUSES = ["Pending", "Confirmed", "Completed", "Cancelled", "No-show"] as const;
 
-export const CURRENCIES = ["QAR", "NGN", "USD", "AED", "SAR", "GBP", "EUR"];
+export const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "AED", "SAR", "QAR", "NGN", "ZAR", "INR"];
 
 export const STAGE_STYLE: Record<string, string> = {
   New: "bg-[#E6EDF8] text-navy",

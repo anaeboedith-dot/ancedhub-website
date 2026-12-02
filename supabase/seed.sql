@@ -36,7 +36,7 @@ Most missed appointments are not deliberate. The patient booked two weeks ago an
 
 ## The three things that change the diary
 
-**A reminder at the right time.** One message the day before, sent on the channel the patient actually reads, which in most of the Gulf and Nigeria means WhatsApp. Not an email that lands in a promotions folder.
+**A reminder at the right time.** One message the day before, sent on the channel the patient actually reads, which for most of the world means WhatsApp. Not an email that lands in a promotions folder.
 
 **A one-tap way to confirm or reschedule.** If changing an appointment takes a phone call, many people simply do not show up. When the reminder carries Confirm and Reschedule buttons, the patient who cannot make it tells you, and you get the slot back in time to fill it.
 

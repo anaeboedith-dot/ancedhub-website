@@ -34,7 +34,7 @@ const orgJsonLd = {
   description: SITE.description,
   email: "hello@ancedhub.com",
   address: { "@type": "PostalAddress", addressLocality: "Doha", addressCountry: "QA" },
-  areaServed: ["QA", "NG", "Worldwide"],
+  areaServed: "Worldwide",
   founder: { "@type": "Person", name: "Edith Anaebo", jobTitle: "Business Automation Consultant" },
   sameAs: ["https://www.linkedin.com/company/ancedhub"],
 };

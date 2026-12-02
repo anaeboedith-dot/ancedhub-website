@@ -13,12 +13,13 @@ export default function SiteFooter({ contact }: { contact: Contact }) {
             <span className="text-[17px] font-extrabold text-white">Ancedhub Digital</span>
           </div>
           <p className="mt-3.5 text-[14.5px] leading-relaxed">
-            Business automation and websites for growing businesses. Based in Doha, working with businesses in Qatar, Nigeria and beyond.
+            Business automation and websites for growing businesses, delivered remotely to clients worldwide.
           </p>
         </div>
         <div className="flex flex-wrap gap-14 text-[14.5px]">
           <div className="flex flex-col gap-2.5">
             <span className="font-bold text-white">Explore</span>
+            <Link className={linkCls} href="/">Home</Link>
             <Link className={linkCls} href="/solutions">Solutions</Link>
             <Link className={linkCls} href="/demos">Live demos</Link>
             <Link className={linkCls} href="/work">Our work</Link>

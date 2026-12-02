@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import { bookReview, sendMessage, type ActionResult } from "@/app/actions";
 import type { Day } from "@/lib/availability";
 import { BUSINESS_TYPES } from "@/lib/site";
@@ -12,7 +12,7 @@ function DetailsFields() {
       <label className="field-label">Your name<input name="name" required autoComplete="name" className="field" /></label>
       <label className="field-label">Business name<input name="business" autoComplete="organization" className="field" /></label>
       <label className="field-label">Email<input type="email" name="email" required autoComplete="email" className="field" /></label>
-      <label className="field-label">WhatsApp number<input type="tel" name="phone" autoComplete="tel" className="field" placeholder="+974 or +234" /></label>
+      <label className="field-label">WhatsApp number<input type="tel" name="phone" autoComplete="tel" className="field" placeholder="With country code, e.g. +1 555 123 4567" /></label>
       <label className="field-label sm:col-span-2">Type of business
         <select name="business_type" className="field" defaultValue="">
           <option value="" disabled>Choose one</option>
@@ -26,9 +26,36 @@ function DetailsFields() {
   );
 }
 
-export function BookingForm({ days, timezoneLabel }: { days: Day[]; timezoneLabel: string }) {
+/** Regroup the open slots by the visitor's own calendar days, labelled in their time zone. */
+function toLocalDays(source: Day[], timeZone: string): Day[] {
+  const keyFmt = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+  const wdFmt = new Intl.DateTimeFormat("en-GB", { timeZone, weekday: "short" });
+  const dateFmt = new Intl.DateTimeFormat("en-GB", { timeZone, day: "numeric", month: "short" });
+  const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", hour12: true });
+  const map = new Map<string, Day>();
+  for (const s of source.flatMap((d) => d.slots)) {
+    const at = new Date(s.iso);
+    const key = keyFmt.format(at);
+    if (!map.has(key)) map.set(key, { key, weekday: wdFmt.format(at), date: dateFmt.format(at), slots: [] });
+    map.get(key)!.slots.push({ iso: s.iso, label: timeFmt.format(at).replace(" ", "").toLowerCase() });
+  }
+  return [...map.values()];
+}
+
+function zoneName(timeZone: string): string {
+  const part = new Intl.DateTimeFormat("en-GB", { timeZone, timeZoneName: "long" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName");
+  return part?.value ?? timeZone;
+}
+
+export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; timezoneLabel: string }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(bookReview, { ok: false });
-  const [dayKey, setDayKey] = useState(days[0]?.key ?? "");
+  const [visitorZone, setVisitorZone] = useState<string | null>(null);
+  useEffect(() => {
+    try { setVisitorZone(Intl.DateTimeFormat().resolvedOptions().timeZone || null); } catch { /* keep business time */ }
+  }, []);
+  const days = useMemo(() => (visitorZone ? toLocalDays(serverDays, visitorZone) : serverDays), [serverDays, visitorZone]);
+  const zoneLabel = visitorZone ? `your local time (${zoneName(visitorZone)})` : timezoneLabel;
+  const [dayKey, setDayKey] = useState("");
   const [slot, setSlot] = useState("");
   const day = days.find((d) => d.key === dayKey) ?? days[0];
   const chosen = day?.slots.find((s) => s.iso === slot);
@@ -56,7 +83,7 @@ export function BookingForm({ days, timezoneLabel }: { days: Day[]; timezoneLabe
       <fieldset className="min-w-0 flex-[1_1_420px] rounded-2xl border border-line bg-soft p-[clamp(20px,3vw,32px)]">
         <legend className="sr-only">Pick a time</legend>
         <h2 className="text-2xl font-extrabold text-navy">2. Pick a time</h2>
-        <p className="mt-1.5 text-sm text-muted">Times shown in {timezoneLabel}. 30 minutes on a video call.</p>
+        <p className="mt-1.5 text-sm text-muted">Times shown in {zoneLabel}. 30 minutes on a video call.</p>
         {days.length === 0 ? (
           <p className="mt-5 font-semibold text-navy">No times are open right now. Send us a message below and we will find one.</p>
         ) : (

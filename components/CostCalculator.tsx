@@ -7,17 +7,17 @@ import { FormError, Honeypot } from "./Forms";
 
 const FIELDS = [
   { name: "hours", label: "Hours a week on repeat work", def: 20 },
-  { name: "rate", label: "Cost of one staff hour", def: 40 },
+  { name: "rate", label: "Cost of one staff hour", def: 25 },
   { name: "lost", label: "Enquiries or no-shows lost a week", def: 6 },
   { name: "sale", label: "Your average sale", def: 300 },
 ] as const;
 
 export default function CostCalculator() {
-  const [vals, setVals] = useState<Record<string, number>>({ hours: 20, rate: 40, lost: 6, sale: 300 });
-  const [currency, setCurrency] = useState("QAR");
+  const [vals, setVals] = useState<Record<string, number>>({ hours: 20, rate: 25, lost: 6, sale: 300 });
+  const [currency, setCurrency] = useState("USD");
   const [state, action, pending] = useActionState<ActionResult, FormData>(submitCostCheck, { ok: false });
   const total = Math.round((vals.hours * vals.rate + vals.lost * vals.sale) * 4);
-  const fmt = (n: number) => `${currency} ${n.toLocaleString("en-US")}`;
+  const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
 
   return (
     <form action={action} className="relative min-w-0 flex-[1_1_460px] rounded-[18px] bg-white p-[clamp(20px,3vw,28px)]">
