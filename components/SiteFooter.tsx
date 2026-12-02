@@ -36,7 +36,11 @@ export default function SiteFooter({ contact }: { contact: Contact }) {
           <div className="flex flex-col gap-2.5">
             <span className="font-bold text-white">Contact</span>
             <a className={linkCls} href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a className={linkCls} href={SITE.phoneHref}>{SITE.phone}</a>
             <a className={linkCls} href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <address className="max-w-[230px] not-italic leading-relaxed">
+              Ancedhub Digital, {SITE.address}
+            </address>
           </div>
         </div>
       </div>

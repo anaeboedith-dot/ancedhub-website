@@ -6,6 +6,9 @@ export const SITE = {
     "We replace manual work with systems that answer enquiries, book appointments, send reminders and follow up on their own, and build websites that bring the customers in.",
   location: "Doha, Qatar",
   registration: "Registered in Nigeria, CAC Business Name No. 9889985.",
+  address: "39 Peace Close, NIIT Road, Etegwe, Yenagoa, Bayelsa State, Nigeria",
+  phone: "+974 3024 0553",
+  phoneHref: "tel:+97430240553",
 };
 
 export const NAV = [
