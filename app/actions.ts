@@ -29,6 +29,7 @@ export async function bookReview(_: ActionResult, form: FormData): Promise<Actio
     p_message: str(form, "message"),
     p_starts_at: startsAt,
     p_website: str(form, "website"),
+    p_timezone: str(form, "timezone"),
   });
   if (error) return { ok: false, error: friendly(error.message) };
   return { ok: true };

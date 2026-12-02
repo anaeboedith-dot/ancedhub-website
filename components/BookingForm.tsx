@@ -65,7 +65,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
       <div role="status" className="rounded-[20px] border border-gold bg-cream p-8">
         <p className="text-2xl font-extrabold text-navy">Your review is booked.</p>
         <p className="mt-3 text-[17px] leading-relaxed text-muted">
-          We will confirm by email with a calendar invite and meeting link, and remind you on WhatsApp before the call. Bring a rough idea of where your team&apos;s time goes each week.
+          Check your inbox for a confirmation email and a calendar invite with the meeting link. Bring a rough idea of where your team&apos;s time goes each week.
         </p>
       </div>
     );
@@ -108,11 +108,12 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
           </>
         )}
         <input type="hidden" name="starts_at" value={slot} />
+        <input type="hidden" name="timezone" value={visitorZone ?? ""} />
         <div className="mt-5"><FormError state={state} /></div>
         <button type="submit" disabled={pending || !slot} className="btn btn-gold mt-4 w-full">
           {pending ? "Booking..." : chosen && day ? `Confirm ${day.weekday} ${day.date}, ${chosen.label}` : "Choose a time to continue"}
         </button>
-        <p className="mt-3 text-[13px] text-muted">You get a calendar invite by email and a reminder on WhatsApp.</p>
+        <p className="mt-3 text-[13px] text-muted">You get a confirmation email and a calendar invite with the meeting link.</p>
       </fieldset>
     </form>
   );
