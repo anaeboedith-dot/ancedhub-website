@@ -47,7 +47,7 @@ export default function About() {
           <SectionHead eyebrow="How we work" title="Four promises on every project." />
           <ul className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v) => (
-              <li key={v.t} className="card p-7"><h3 className="text-[19px] font-bold text-navy">{v.t}</h3><p className="mt-2.5 text-[15px] leading-relaxed text-muted">{v.d}</p></li>
+              <li key={v.t} className="card p-7"><h3 className="text-[19px] font-bold text-white">{v.t}</h3><p className="mt-2.5 text-[15px] leading-relaxed text-muted">{v.d}</p></li>
             ))}
           </ul>
         </div>

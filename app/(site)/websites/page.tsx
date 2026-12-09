@@ -47,7 +47,7 @@ export default async function Websites() {
               lead="This website runs on the same setup. Leads, review bookings and every page you see here are managed from a private dashboard." />
           </div>
           <div className="glass-dark min-w-0 flex-[1_1_440px] rounded-[26px] p-5" aria-label="Example admin dashboard with sample data">
-            <div className="rounded-xl bg-white p-5">
+            <div className="surface-light rounded-xl bg-white p-5">
               <p className="text-[13px] font-bold text-navy">Admin dashboard</p>
               <div className="mt-3.5 grid grid-cols-3 gap-2.5">
                 {[["New leads", "12"], ["Bookings", "5"], ["Page views", "1,240"]].map(([k, v]) => (
@@ -72,7 +72,7 @@ export default async function Websites() {
           <SectionHead eyebrow="Included in every build" title="More than a page that looks good." />
           <ul className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
-              <li key={f.t} className="card p-7"><h3 className="text-xl font-bold text-navy">{f.t}</h3><p className="mt-2.5 text-[15px] leading-relaxed text-muted">{f.d}</p></li>
+              <li key={f.t} className="card p-7"><h3 className="text-xl font-bold text-white">{f.t}</h3><p className="mt-2.5 text-[15px] leading-relaxed text-muted">{f.d}</p></li>
             ))}
           </ul>
         </div>
@@ -86,11 +86,11 @@ export default async function Websites() {
               {sites.map((s) => (
                 <div key={s.id} className="card p-5">
                   {s.image_url ? (
-                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-2xl object-cover object-top shadow-[0_0_0_1px_rgba(4,32,77,0.1)]" loading="lazy" />
+                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-2xl object-cover object-top shadow-[0_0_0_1px_rgba(255,255,255,0.12)]" loading="lazy" />
                   ) : (
-                    <div className="flex h-[210px] items-center justify-center rounded-2xl bg-white/70 text-2xl font-extrabold text-navy shadow-[0_0_0_1px_rgba(4,32,77,0.08)_inset]" aria-hidden="true">{s.name}</div>
+                    <div className="flex h-[210px] items-center justify-center rounded-2xl bg-white/[0.05] text-2xl font-extrabold text-white shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset]" aria-hidden="true">{s.name}</div>
                   )}
-                  <h3 className="mt-4.5 text-[19px] font-bold text-navy">{s.name}</h3>
+                  <h3 className="mt-4.5 text-[19px] font-bold text-white">{s.name}</h3>
                   <p className="mt-1.5 text-[14.5px] leading-normal text-muted">{s.summary}</p>
                   {s.link_url && <a href={s.link_url} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block">Visit the site</a>}
                 </div>
@@ -107,7 +107,7 @@ export default async function Websites() {
             {STEPS.map((s, i) => (
               <li key={s.t} className="card p-7">
                 <span className="num-badge h-[34px] w-[34px] text-sm">{i + 1}</span>
-                <h3 className="mt-4 text-xl font-bold text-navy">{s.t}</h3>
+                <h3 className="mt-4 text-xl font-bold text-white">{s.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
               </li>
             ))}

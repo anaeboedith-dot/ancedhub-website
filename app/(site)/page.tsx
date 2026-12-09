@@ -41,7 +41,7 @@ export default async function Home() {
     <>
       <section className="px-[5%] pt-10">
         <div className="wrap glass slab lift-in flex flex-wrap items-center gap-12 px-[clamp(24px,5vw,64px)] py-[clamp(36px,5vw,64px)]">
-          <span className="ring-accent -right-36 -top-52 h-[480px] w-[480px]" aria-hidden="true" />
+          <span className="ring-accent -right-44 -top-64 h-[360px] w-[360px]" aria-hidden="true" />
           <div className="relative min-w-0 flex-[1_1_520px]">
             <p className="eyebrow">Business automation and websites</p>
             <h1 className="h1 mt-5">Still running your business on WhatsApp chats, spreadsheets and memory?</h1>
@@ -59,11 +59,11 @@ export default async function Home() {
       </section>
 
       <section aria-label="Results so far" className="px-[5%] pt-8">
-        <dl className="wrap grid grid-cols-2 border-t border-navy/15 md:grid-cols-4">
+        <dl className="wrap grid grid-cols-2 border-t border-white/15 md:grid-cols-4">
           {stats.map((s, i) => (
-            <div key={s.label} className={`pt-6 ${i % 2 === 1 ? "border-l border-navy/10 pl-6" : i > 0 ? "md:border-l md:border-navy/10 md:pl-6" : ""} ${i >= 2 ? "mt-2 md:mt-0" : ""}`}>
+            <div key={s.label} className={`pt-6 ${i % 2 === 1 ? "border-l border-white/10 pl-6" : i > 0 ? "md:border-l md:border-white/10 md:pl-6" : ""} ${i >= 2 ? "mt-2 md:mt-0" : ""}`}>
               <dt className="sr-only">{s.label}</dt>
-              <dd className="text-[clamp(26px,2.6vw,34px)] font-extrabold tracking-[-0.03em] text-navy">{s.value}</dd>
+              <dd className="text-[clamp(26px,2.6vw,34px)] font-extrabold tracking-[-0.03em] text-white">{s.value}</dd>
               <dd className="mt-1 text-[14.5px] text-muted">{s.label}</dd>
             </div>
           ))}
@@ -82,7 +82,7 @@ export default async function Home() {
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PAINS.map((p) => (
               <li key={p.t} className="card p-7">
-                <h3 className="gold-rule text-[19px] font-bold leading-snug text-navy">{p.t}</h3>
+                <h3 className="gold-rule text-[19px] font-bold leading-snug text-white">{p.t}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.d}</p>
               </li>
             ))}
@@ -98,9 +98,9 @@ export default async function Home() {
             {PILLARS.map((p) => (
               <Link key={p.t} href={p.href} className="card group flex flex-col gap-3.5 p-8 no-underline">
                 <span className="mark-tile h-12 w-12 text-gold" aria-hidden="true">{PILLAR_ICON[p.t]}</span>
-                <span className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-navy">{p.t}</span>
+                <span className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-white">{p.t}</span>
                 <span className="text-[15.5px] leading-relaxed text-muted">{p.d}</span>
-                <span className="mt-auto pt-2 text-[15px] font-bold text-navy underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">{p.cta}</span>
+                <span className="mt-auto pt-2 text-[15px] font-bold text-white underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-white">{p.cta}</span>
               </Link>
             ))}
           </div>
@@ -111,18 +111,18 @@ export default async function Home() {
         <div className="wrap glass slab flex flex-wrap items-center gap-12 px-[clamp(24px,5vw,60px)] py-[clamp(36px,5vw,56px)]">
           <div className="min-w-0 flex-[1_1_520px]">
             <p className="eyebrow">Client result</p>
-            <p className="mt-4 text-[clamp(24px,2.6vw,34px)] font-bold leading-[1.25] tracking-[-0.02em] text-navy">
+            <p className="mt-4 text-[clamp(24px,2.6vw,34px)] font-bold leading-[1.25] tracking-[-0.02em] text-white">
               PureWellness and Spa moved customer reply times from days to hours after we set up their helpdesk and trained the team to run it.
             </p>
             <Link href="/work" className="link mt-6 inline-block">See all our work</Link>
           </div>
           <div className="grid min-w-0 flex-[1_1_360px] grid-cols-2 gap-3.5">
-            <div className="rounded-2xl bg-white/70 p-6 shadow-[0_0_0_1px_rgba(4,32,77,0.08)_inset]">
+            <div className="rounded-2xl bg-white/[0.05] p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset]">
               <p className="text-[13.5px] font-bold text-muted">Before</p>
-              <p className="mt-2 text-[28px] font-extrabold tracking-[-0.02em] text-navy">Days</p>
+              <p className="mt-2 text-[28px] font-extrabold tracking-[-0.02em] text-white">Days</p>
               <p className="mt-1.5 text-sm text-muted">to reply to a customer</p>
             </div>
-            <div className="glass-dark rounded-2xl p-6">
+            <div className="glass-dark rounded-2xl !border-gold/45 p-6">
               <p className="text-[13.5px] font-bold text-gold">After</p>
               <p className="mt-2 text-[28px] font-extrabold tracking-[-0.02em] text-white">Hours</p>
               <p className="mt-1.5 text-sm text-mist-2">with every request owned</p>
@@ -138,7 +138,7 @@ export default async function Home() {
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {testimonials.slice(0, 4).map((t) => (
                 <figure key={t.id} className="card p-8">
-                  <blockquote className="text-[19px] font-semibold leading-relaxed text-navy">&ldquo;{t.quote}&rdquo;</blockquote>
+                  <blockquote className="text-[19px] font-semibold leading-relaxed text-white">&ldquo;{t.quote}&rdquo;</blockquote>
                   <figcaption className="mt-5 text-sm text-muted"><span className="font-bold text-ink">{t.author}</span>{t.role ? `, ${t.role}` : ""}{t.company ? `, ${t.company}` : ""}</figcaption>
                 </figure>
               ))}

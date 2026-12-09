@@ -13,12 +13,12 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-3.5 z-50 px-[5%] pt-3.5">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-navy">
         Skip to content
       </a>
       <div className="wrap glass rounded-[28px] lg:rounded-full">
         <div className="flex items-center justify-between gap-4 py-2.5 pl-3 pr-2.5">
-          <Link href="/" className="flex items-center gap-3 text-navy no-underline" aria-label="Ancedhub Digital home">
+          <Link href="/" className="flex items-center gap-3 text-white no-underline" aria-label="Ancedhub Digital home">
             <BrandMark />
             <span className="text-[17px] font-extrabold tracking-[-0.01em]">Ancedhub Digital</span>
           </Link>
@@ -31,7 +31,7 @@ export default function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-full px-3.5 py-2 no-underline transition-colors ${active ? "bg-white/90 text-navy shadow-[0_0_0_1px_rgba(4,32,77,0.07)]" : "text-muted hover:bg-white/70 hover:text-navy"}`}
+                  className={`rounded-full px-3.5 py-2 no-underline transition-colors ${active ? "bg-white/[0.12] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.14)]" : "text-muted hover:bg-white/[0.08] hover:text-white"}`}
                 >
                   {item.label}
                 </Link>
@@ -43,7 +43,7 @@ export default function SiteHeader() {
             <Link href="/book" className="btn btn-navy hidden !min-h-[42px] !px-5 text-[14.5px] sm:inline-flex">Book a free review</Link>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/70 text-navy shadow-[0_0_0_1px_rgba(4,32,77,0.09)] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.16)] lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -57,9 +57,9 @@ export default function SiteHeader() {
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="flex flex-col gap-1 border-t border-navy/10 px-3 pb-4 pt-3 lg:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="flex flex-col gap-1 border-t border-white/10 px-3 pb-4 pt-3 lg:hidden">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-base font-semibold text-navy no-underline hover:bg-white/80">
+              <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-base font-semibold text-white no-underline hover:bg-white/[0.08]">
                 {item.label}
               </Link>
             ))}

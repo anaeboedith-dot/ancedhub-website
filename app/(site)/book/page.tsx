@@ -41,7 +41,7 @@ export default async function Book() {
         <div className="wrap glass slab flex flex-wrap items-center gap-10 px-[clamp(24px,5vw,56px)] py-[clamp(32px,4vw,52px)]">
           <div className="min-w-0 flex-[1_1_360px]">
             <p className="eyebrow">Not ready to book?</p>
-            <h2 className="mt-4 text-[clamp(28px,3vw,36px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy">See what manual work costs you every month.</h2>
+            <h2 className="mt-4 text-[clamp(28px,3vw,36px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">See what manual work costs you every month.</h2>
             <p className="mt-3.5 text-base leading-relaxed text-muted">This calculator shows what doing the work by hand already costs your business, not what we charge. Use rough weekly numbers in your own currency, then leave your email for the breakdown and the one process we would fix first.</p>
           </div>
           <CostCalculator />
@@ -51,7 +51,7 @@ export default async function Book() {
       <section className="px-[5%] pb-[104px]">
         <div className="wrap flex flex-wrap gap-10">
           <div className="min-w-0 flex-[1_1_320px]">
-            <h2 className="text-[28px] font-extrabold tracking-[-0.025em] text-navy">None of these times work?</h2>
+            <h2 className="text-[28px] font-extrabold tracking-[-0.025em] text-white">None of these times work?</h2>
             <p className="mt-3 text-base leading-relaxed text-muted">Send a message and we will find a time, or reach us directly.</p>
             <p className="mt-5 flex flex-col gap-2 text-[15px]">
               <a className="link self-start" href={`mailto:${contact.email}`}>{contact.email}</a>

@@ -26,7 +26,7 @@ export default async function Insights() {
           <Link href={`/insights/${featured.slug}`} className="wrap card flex flex-wrap overflow-hidden !rounded-[30px] no-underline">
             <div className="flex min-h-[280px] min-w-0 flex-[1_1_460px] flex-col justify-center gap-3.5 p-[clamp(28px,4vw,44px)]">
               <span className="chip self-start bg-gold text-navy">Featured</span>
-              <span className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight text-navy">{featured.title}</span>
+              <span className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight text-white">{featured.title}</span>
               <span className="text-base leading-relaxed text-muted">{featured.excerpt}</span>
               <span className="text-sm font-semibold text-subtle">{featured.category} · {featured.read_minutes} min read</span>
             </div>
@@ -50,7 +50,7 @@ export default async function Insights() {
       <section className="px-[5%] pb-[104px]">
         <div className="wrap glass slab flex flex-wrap items-center justify-between gap-7 px-[clamp(24px,5vw,60px)] py-12">
           <div className="min-w-0 flex-[1_1_440px]">
-            <h2 className="text-[clamp(26px,2.8vw,34px)] font-extrabold leading-tight tracking-[-0.03em] text-navy">One useful idea, once a month.</h2>
+            <h2 className="text-[clamp(26px,2.8vw,34px)] font-extrabold leading-tight tracking-[-0.03em] text-white">One useful idea, once a month.</h2>
             <p className="mt-2.5 text-base text-muted">New guides and real results, straight to your inbox. Unsubscribe any time.</p>
           </div>
           <NewsletterForm />

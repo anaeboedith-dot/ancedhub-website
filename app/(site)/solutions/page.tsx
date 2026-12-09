@@ -35,8 +35,8 @@ const SECTORS = [
 
 function PhoneReminder() {
   return (
-    <figure className="w-[300px] shrink-0 rounded-[40px] bg-navy p-3 shadow-[0_24px_50px_rgba(4,32,77,0.25)]" aria-label="Example WhatsApp appointment reminder with confirm and reschedule buttons">
-      <div className="overflow-hidden rounded-[30px] bg-[#EFE9E1]" aria-hidden="true">
+    <figure className="w-[300px] shrink-0 rounded-[40px] bg-[#06132E] p-3 shadow-[0_0_0_1px_rgba(255,255,255,0.16),0_40px_80px_-30px_rgba(0,0,0,0.8)]" aria-label="Example WhatsApp appointment reminder with confirm and reschedule buttons">
+      <div className="surface-light overflow-hidden rounded-[30px] bg-[#EFE9E1]" aria-hidden="true">
         <div className="flex items-center gap-2.5 bg-[#075E54] px-4 py-4">
           <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-gold text-[13px] font-extrabold text-navy">LC</span>
           <div><p className="text-sm font-bold text-white">Lumen Clinic</p><p className="text-[11.5px] text-[#CFE9E4]">Business account</p></div>
@@ -80,9 +80,9 @@ export default function Solutions() {
           <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {AUTOS.map((a) => (
               <li key={a.t} className="card p-7">
-                <h3 className="text-xl font-bold text-navy">{a.t}</h3>
+                <h3 className="text-xl font-bold text-white">{a.t}</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{a.d}</p>
-                <p className="gold-rule mt-4 text-sm font-bold text-navy">{a.out}</p>
+                <p className="gold-rule mt-4 text-sm font-bold text-white">{a.out}</p>
               </li>
             ))}
           </ul>
@@ -102,7 +102,7 @@ export default function Solutions() {
             {SYSTEMS.map((s, i) => (
               <li key={s.t} className="card flex items-start gap-4.5 p-6">
                 <span className="mark-tile h-11 w-11 shrink-0 font-extrabold text-gold">{String(i + 1).padStart(2, "0")}</span>
-                <div><h3 className="text-[19px] font-bold text-navy">{s.t}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-muted">{s.d}</p></div>
+                <div><h3 className="text-[19px] font-bold text-white">{s.t}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-muted">{s.d}</p></div>
               </li>
             ))}
           </ol>
@@ -119,7 +119,7 @@ export default function Solutions() {
           <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SECTORS.map((x) => (
               <Link key={x.t} href="/demos" className="card block p-6 no-underline">
-                <span className="block text-lg font-bold text-navy">{x.t}</span>
+                <span className="block text-lg font-bold text-white">{x.t}</span>
                 <span className="mt-2 block text-[14.5px] leading-normal text-muted">{x.d}</span>
               </Link>
             ))}

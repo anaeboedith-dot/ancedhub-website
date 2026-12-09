@@ -53,7 +53,7 @@ export default function Demos() {
             <Link href="/book" className="btn btn-navy mt-8">Book a free review</Link>
           </div>
           <div className="glass min-w-0 flex-[1_1_520px] rounded-[26px] p-5">
-            <div className="overflow-hidden rounded-[16px] bg-white/90 shadow-[0_0_0_1px_rgba(4,32,77,0.07)]">
+            <div className="surface-light overflow-hidden rounded-[16px] bg-white">
               <div className="flex justify-between border-b border-line px-5 py-4"><span className="text-[15px] font-bold text-navy">Today&apos;s requests</span><span className="text-[13px] text-muted">Owner view</span></div>
               <ul>
                 {LEDGER.map((r) => (

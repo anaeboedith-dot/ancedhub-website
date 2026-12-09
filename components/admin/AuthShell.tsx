@@ -7,17 +7,17 @@ export default function AuthShell({ title, children }: { title: string; children
         <span className="ring-accent -right-32 -top-48 h-[440px] w-[440px]" aria-hidden="true" />
         <div className="relative flex items-center gap-3">
           <BrandMark />
-          <span className="text-lg font-extrabold text-navy">Ancedhub Digital</span>
+          <span className="text-lg font-extrabold text-white">Ancedhub Digital</span>
         </div>
         <div className="relative">
-          <p className="text-[clamp(30px,3.4vw,42px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-navy">Every lead, booking and page, in one place.</p>
+          <p className="text-[clamp(30px,3.4vw,42px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">Every lead, booking and page, in one place.</p>
           <p className="mt-4 max-w-[460px] text-[17px] leading-relaxed text-muted">Your website&apos;s admin. See who got in touch, manage review calls and update content without code.</p>
         </div>
         <p className="relative text-[13px] text-subtle">Protected area.</p>
       </div>
       <div className="flex min-w-0 flex-[1_1_480px] items-center justify-center px-[4%] py-12">
         <div className="card w-full max-w-[420px] p-9">
-          <h1 className="mb-6 text-[26px] font-extrabold text-navy">{title}</h1>
+          <h1 className="mb-6 text-[26px] font-extrabold text-white">{title}</h1>
           {children}
         </div>
       </div>

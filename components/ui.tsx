@@ -52,9 +52,9 @@ export function CtaBand({ title, lead, primary = { label: "Book a free review", 
   return (
     <section className="px-[5%] pb-[104px]">
       <div className="wrap glass slab flex flex-wrap items-center justify-between gap-8 px-[clamp(24px,5vw,60px)] py-[clamp(36px,5vw,56px)]">
-        <span className="ring-accent -right-44 -top-52 h-[420px] w-[420px]" aria-hidden="true" />
+        <span className="ring-accent -right-48 -top-64 h-[360px] w-[360px]" aria-hidden="true" />
         <div className="relative min-w-0 flex-[1_1_520px]">
-          <h2 className="text-[clamp(28px,3.2vw,40px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy">{title}</h2>
+          <h2 className="text-[clamp(28px,3.2vw,40px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">{title}</h2>
           {lead && <p className="mt-3.5 text-[17px] leading-relaxed text-muted">{lead}</p>}
         </div>
         <div className="relative flex flex-wrap gap-3">

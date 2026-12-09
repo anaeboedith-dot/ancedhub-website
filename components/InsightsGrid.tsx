@@ -20,8 +20,8 @@ export default function InsightsGrid({ posts, categories }: { posts: Post[]; cat
       <div className="mt-8 grid gap-5.5 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (
           <Link key={p.id} href={`/insights/${p.slug}`} className="card flex flex-col gap-3 p-7 no-underline">
-            <span className="chip self-start bg-[#E6EDF8] text-navy">{p.category}</span>
-            <span className="text-[21px] font-bold leading-[1.3] text-navy">{p.title}</span>
+            <span className="chip self-start bg-white/10 text-white">{p.category}</span>
+            <span className="text-[21px] font-bold leading-[1.3] text-white">{p.title}</span>
             <span className="text-[15px] leading-relaxed text-muted">{p.excerpt}</span>
             <span className="mt-auto pt-2 text-[13.5px] font-semibold text-subtle">{p.read_minutes} min read</span>
           </Link>

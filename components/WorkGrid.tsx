@@ -42,12 +42,12 @@ export default function WorkGrid({ items }: { items: CaseStudy[] }) {
             <div className="flex flex-1 flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2.5">
                 <span className="text-[13px] font-bold text-gold-ink">{c.business_type}</span>
-                <span className="chip bg-[#E6EDF8] text-navy">{c.is_demo ? `${c.kind} demo` : c.kind}</span>
+                <span className="chip bg-white/10 text-white">{c.is_demo ? `${c.kind} demo` : c.kind}</span>
               </div>
-              <h3 className="mt-1 text-xl font-bold text-navy">{c.name}</h3>
+              <h3 className="mt-1 text-xl font-bold text-white">{c.name}</h3>
               <p className="text-[15px] leading-relaxed text-muted">{c.summary}</p>
-              {c.result && <p className="mt-1.5 text-[15px] font-bold text-navy">{c.result}</p>}
-              <span className="mt-auto pt-2.5 text-[15px] font-bold text-navy underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">Read the case study</span>
+              {c.result && <p className="mt-1.5 text-[15px] font-bold text-white">{c.result}</p>}
+              <span className="mt-auto pt-2.5 text-[15px] font-bold text-white underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-white">Read the case study</span>
             </div>
           </Link>
         ))}

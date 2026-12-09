@@ -26,7 +26,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="eyebrow mt-8">{c.business_type}, {c.is_demo ? `${c.kind} demo` : c.kind}</p>
             <h1 className="h1-page mt-4">{c.name}</h1>
             <p className="lead mt-5">{c.summary}</p>
-            {c.result && <p className="gold-rule mt-7 text-[19px] font-bold text-navy">{c.result}</p>}
+            {c.result && <p className="gold-rule mt-7 text-[19px] font-bold text-white">{c.result}</p>}
           </div>
         </div>
       </section>
