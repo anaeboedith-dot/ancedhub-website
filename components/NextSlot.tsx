@@ -28,12 +28,12 @@ export default function NextSlot({ iso }: { iso: string | null }) {
 
   if (!iso) return null;
   return (
-    <p className="mt-6 min-h-6 text-[15px] text-mist" aria-live="polite">
+    <p className="mt-6 min-h-6 text-[15px] text-muted" aria-live="polite">
       {label && (
         <Link href="/book" className="group inline-flex items-center gap-2.5 no-underline">
-          <span className="pulse inline-block h-2.5 w-2.5 rounded-full bg-[#3DD68C]" aria-hidden="true" />
+          <span className="pulse inline-block h-2.5 w-2.5 rounded-full bg-[#12A27A]" aria-hidden="true" />
           <span>
-            Next free review: <span className="font-bold text-white group-hover:text-gold">{label}</span>
+            Next free review: <span className="font-bold text-navy underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">{label}</span>
           </span>
         </Link>
       )}

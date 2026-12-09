@@ -19,12 +19,12 @@ const LEDGER = [
 
 const FLOWS = [
   {
-    bg: "bg-soft", for: "For private clinics", name: "Clinic Revenue Recovery Engine",
+    bg: "!pt-0", for: "For private clinics", name: "Clinic Revenue Recovery Engine",
     desc: "Missed appointments and unbooked treatment plans are revenue walking out of the door. This system follows up with every patient on WhatsApp in their own language, books them back in and shows the owner what was recovered.",
     steps: ["Missed visit or open treatment plan detected", "Patient messaged on WhatsApp in English or Arabic", "One tap to pick a new slot", "Staff alerted if the patient does not reply", "Recovered revenue shown in the owner report"],
   },
   {
-    bg: "bg-white", for: "For service businesses that sell on calls", name: "No Lead Left Behind",
+    bg: "!pt-0", for: "For service businesses that sell on calls", name: "No Lead Left Behind",
     desc: "Most leads are not lost to price. They are lost to silence. Every new enquiry is greeted at any hour, asked a few tap-to-answer questions and booked for a call in their own time zone.",
     steps: ["Enquiry greeted at any hour", "A few tap-to-answer questions", "Answers played back to confirm", "Call booked in their time zone", "Reminders, and a nudge if they stop halfway"],
   },
@@ -52,8 +52,8 @@ export default function Demos() {
             </ul>
             <Link href="/book" className="btn btn-navy mt-8">Book a free review</Link>
           </div>
-          <div className="min-w-0 flex-[1_1_520px] rounded-[22px] border border-line bg-soft p-5">
-            <div className="overflow-hidden rounded-[14px] border border-line bg-white">
+          <div className="glass min-w-0 flex-[1_1_520px] rounded-[26px] p-5">
+            <div className="overflow-hidden rounded-[16px] bg-white/90 shadow-[0_0_0_1px_rgba(4,32,77,0.07)]">
               <div className="flex justify-between border-b border-line px-5 py-4"><span className="text-[15px] font-bold text-navy">Today&apos;s requests</span><span className="text-[13px] text-muted">Owner view</span></div>
               <ul>
                 {LEDGER.map((r) => (
@@ -77,7 +77,7 @@ export default function Demos() {
             <ol className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
               {d.steps.map((s, i) => (
                 <li key={s} className="card p-5">
-                  <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-navy text-sm font-extrabold text-gold">{i + 1}</span>
+                  <span className="num-badge h-[34px] w-[34px] text-sm">{i + 1}</span>
                   <p className="mt-3.5 text-[15px] font-semibold leading-normal text-ink">{s}</p>
                 </li>
               ))}

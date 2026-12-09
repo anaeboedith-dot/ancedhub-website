@@ -6,6 +6,11 @@ import type { CaseStudy } from "@/lib/data";
 
 const KINDS = ["All", "Automation", "Helpdesk", "Website", "Online store", "Software"];
 
+function initials(name: string) {
+  const caps = name.split(/[\s-]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]);
+  return (caps.length >= 2 ? caps.slice(0, 2).join("") : name.replace(/[^A-Za-z]/g, "").slice(0, 2)).toUpperCase();
+}
+
 export default function WorkGrid({ items }: { items: CaseStudy[] }) {
   const [kind, setKind] = useState("All");
   const shown = items.filter((c) => kind === "All" || c.kind === kind);
@@ -18,7 +23,7 @@ export default function WorkGrid({ items }: { items: CaseStudy[] }) {
             type="button"
             aria-pressed={k === kind}
             onClick={() => setKind(k)}
-            className={`min-h-11 rounded-full border px-4.5 py-2.5 text-[14.5px] font-semibold transition-colors ${k === kind ? "border-navy bg-navy text-white" : "border-field bg-white text-navy hover:border-navy"}`}
+            className="pill"
           >
             {k}
           </button>
@@ -26,23 +31,23 @@ export default function WorkGrid({ items }: { items: CaseStudy[] }) {
       </div>
       <div className="mt-9 grid gap-5.5 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((c) => (
-          <Link key={c.id} href={`/work/${c.slug}`} className="card group flex flex-col overflow-hidden no-underline transition-shadow hover:shadow-[0_18px_40px_rgba(4,32,77,0.10)]">
+          <Link key={c.id} href={`/work/${c.slug}`} className="card group flex flex-col overflow-hidden no-underline">
             {c.image_url ? (
               <img src={c.image_url} alt={`${c.name} project screenshot`} className="h-[200px] w-full object-cover object-top" loading="lazy" />
             ) : (
-              <div className="flex h-[200px] items-center justify-center bg-navy" aria-hidden="true">
-                <span className="text-[44px] font-extrabold tracking-tight text-gold">{c.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+              <div className="flex h-[200px] items-center justify-center bg-[radial-gradient(120%_120%_at_80%_0%,#1B4A8F_0%,#0B2C5E_45%,#04204D_100%)]" aria-hidden="true">
+                <span className="text-[44px] font-extrabold tracking-tight text-gold">{initials(c.name)}</span>
               </div>
             )}
             <div className="flex flex-1 flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2.5">
-                <span className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-gold-ink">{c.business_type}</span>
+                <span className="text-[13px] font-bold text-gold-ink">{c.business_type}</span>
                 <span className="chip bg-[#E6EDF8] text-navy">{c.is_demo ? `${c.kind} demo` : c.kind}</span>
               </div>
               <h3 className="mt-1 text-xl font-bold text-navy">{c.name}</h3>
               <p className="text-[15px] leading-relaxed text-muted">{c.summary}</p>
               {c.result && <p className="mt-1.5 text-[15px] font-bold text-navy">{c.result}</p>}
-              <span className="mt-auto pt-2.5 text-[15px] font-bold text-navy group-hover:underline">Read the case study</span>
+              <span className="mt-auto pt-2.5 text-[15px] font-bold text-navy underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">Read the case study</span>
             </div>
           </Link>
         ))}

@@ -1,19 +1,22 @@
+import { BrandMark } from "@/components/ui";
+
 export default function AuthShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-wrap">
-      <div className="flex min-w-0 flex-[1_1_480px] flex-col justify-between gap-10 bg-navy px-[6%] py-14">
-        <div className="flex items-center gap-3">
-          <img src="/ah-mark-gold.svg" alt="" width={40} height={34} className="h-[34px] w-10" />
-          <span className="text-lg font-extrabold text-white">Ancedhub Digital</span>
+    <div className="site flex min-h-screen flex-wrap items-stretch gap-6 p-[clamp(14px,2.5vw,28px)]">
+      <div className="glass slab flex min-w-0 flex-[1_1_480px] flex-col justify-between gap-10 px-[6%] py-14">
+        <span className="ring-accent -right-32 -top-48 h-[440px] w-[440px]" aria-hidden="true" />
+        <div className="relative flex items-center gap-3">
+          <BrandMark />
+          <span className="text-lg font-extrabold text-navy">Ancedhub Digital</span>
         </div>
-        <div>
-          <p className="text-[clamp(30px,3.4vw,40px)] font-extrabold leading-tight text-white">Every lead, booking and page, in one place.</p>
-          <p className="mt-4 max-w-[460px] text-[17px] leading-relaxed text-mist-2">Your website&apos;s admin. See who got in touch, manage review calls and update content without code.</p>
+        <div className="relative">
+          <p className="text-[clamp(30px,3.4vw,42px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-navy">Every lead, booking and page, in one place.</p>
+          <p className="mt-4 max-w-[460px] text-[17px] leading-relaxed text-muted">Your website&apos;s admin. See who got in touch, manage review calls and update content without code.</p>
         </div>
-        <p className="text-[13px] text-[#8FA6CC]">Protected area.</p>
+        <p className="relative text-[13px] text-subtle">Protected area.</p>
       </div>
-      <div className="flex min-w-0 flex-[1_1_480px] items-center justify-center px-[6%] py-12">
-        <div className="card w-full max-w-[420px] p-9 shadow-[0_20px_40px_rgba(4,32,77,0.08)]">
+      <div className="flex min-w-0 flex-[1_1_480px] items-center justify-center px-[4%] py-12">
+        <div className="card w-full max-w-[420px] p-9">
           <h1 className="mb-6 text-[26px] font-extrabold text-navy">{title}</h1>
           {children}
         </div>

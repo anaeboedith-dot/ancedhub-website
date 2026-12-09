@@ -22,8 +22,10 @@ export default function About() {
 
       <section className="section">
         <div className="wrap flex flex-wrap items-center gap-14">
-          <div className="flex aspect-[4/5] min-w-0 max-w-[380px] flex-[0_1_380px] items-center justify-center rounded-[22px] bg-navy" aria-hidden="true">
-            <span className="text-[96px] font-extrabold text-gold">EA</span>
+          <div className="glass slab relative aspect-[4/5] min-w-0 max-w-[400px] flex-[0_1_400px]">
+            <span className="absolute inset-x-[-10%] bottom-[-30%] aspect-square rounded-full bg-[radial-gradient(closest-side,rgba(126,162,222,0.45),rgba(126,162,222,0.1)_62%,transparent)]" aria-hidden="true" />
+            <span className="ring-accent ring-keep left-1/2 top-[6%] h-[72%] w-[86%] -translate-x-1/2" aria-hidden="true" />
+            <img src="/edith-anaebo.webp" alt="Edith Anaebo, founder of Ancedhub Digital" width={760} height={1000} className="portrait-fade absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain" />
           </div>
           <div className="min-w-0 flex-[1_1_520px]">
             <p className="eyebrow">Founder</p>
@@ -40,7 +42,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section bg-soft">
+      <section className="section !pt-0">
         <div className="wrap">
           <SectionHead eyebrow="How we work" title="Four promises on every project." />
           <ul className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -51,7 +53,7 @@ export default function About() {
         </div>
       </section>
 
-      <div className="pt-[104px]">
+      <div className="pt-[clamp(64px,9vw,104px)]">
         <CtaBand title="Working with businesses worldwide, wherever your team is." lead="Registered in Nigeria, CAC Business Name No. 9889985." primary={{ label: "Book a free review", href: "/book" }} />
       </div>
     </>

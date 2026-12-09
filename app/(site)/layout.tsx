@@ -7,10 +7,10 @@ export const dynamic = "force-dynamic";
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { contact } = await getSettings();
   return (
-    <>
+    <div className="site">
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter contact={contact} />
-    </>
+    </div>
   );
 }

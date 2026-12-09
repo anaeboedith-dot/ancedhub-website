@@ -35,8 +35,8 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
         <p className="eyebrow mt-7">{p.category} · {p.read_minutes} min read</p>
         <h1 className="h1-page mt-3 text-navy">{p.title}</h1>
         <p className="mt-4.5 text-[20px] leading-relaxed text-muted">{p.excerpt}</p>
-        <div className="mt-7 flex items-center gap-3 border-b border-line pb-7">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy font-extrabold text-gold" aria-hidden="true">EA</span>
+        <div className="mt-7 flex items-center gap-3 border-b border-navy/10 pb-7">
+          <img src="/edith-anaebo-avatar.jpg" alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover shadow-[0_0_0_2px_#fff,0_8px_18px_-10px_rgba(4,32,77,0.6)]" />
           <div>
             <p className="text-[15px] font-bold text-navy">Edith Anaebo</p>
             <p className="mt-0.5 text-[13.5px] text-subtle">
@@ -46,8 +46,8 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
           </div>
         </div>
         <div className="prose-site mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-[22px] bg-navy p-9">
-          <p className="flex-[1_1_360px] text-[22px] font-bold leading-snug text-white">Want help finding your first process? We will map it with you in 30 minutes.</p>
+        <div className="glass slab mt-14 flex flex-wrap items-center justify-between gap-5 p-9">
+          <p className="flex-[1_1_360px] text-[22px] font-bold leading-snug tracking-[-0.015em] text-navy">Want help finding your first process? We will map it with you in 30 minutes.</p>
           <Link href="/book" className="btn btn-gold">Book a free review</Link>
         </div>
       </div>

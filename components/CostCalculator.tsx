@@ -22,7 +22,7 @@ export default function CostCalculator() {
   const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
 
   return (
-    <form action={action} className="relative min-w-0 flex-[1_1_460px] rounded-[18px] bg-white p-[clamp(20px,3vw,28px)]">
+    <form action={action} className="relative min-w-0 flex-[1_1_460px] rounded-[22px] bg-white/90 p-[clamp(20px,3vw,28px)] shadow-[0_0_0_1px_rgba(4,32,77,0.07),0_30px_60px_-40px_rgba(4,32,77,0.5)]">
       <Honeypot />
       <p className="mb-4 rounded-lg bg-soft px-3.5 py-2.5 text-[13.5px] leading-relaxed text-muted">
         <span className="font-bold text-navy">Your numbers, not our prices.</span> Enter what your team does by hand today, and see what it costs your business each month.
@@ -40,7 +40,7 @@ export default function CostCalculator() {
           </select>
         </label>
       </div>
-      <div className="mt-4.5 rounded-xl border border-gold bg-cream p-4" aria-live="polite">
+      <div className="mt-4.5 rounded-2xl border border-gold/50 bg-[rgba(240,188,33,0.08)] p-4" aria-live="polite">
         <div className="grid gap-1.5 text-[14px] text-muted">
           <div className="flex justify-between gap-3"><span>Staff time spent on repeat work</span><span className="font-semibold text-navy">{fmt(staffCost)}</span></div>
           <div className="flex justify-between gap-3"><span>Sales lost to missed enquiries and no-shows</span><span className="font-semibold text-navy">{fmt(lostSales)}</span></div>

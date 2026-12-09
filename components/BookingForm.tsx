@@ -62,7 +62,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
 
   if (state.ok) {
     return (
-      <div role="status" className="rounded-[20px] border border-gold bg-cream p-8">
+      <div role="status" className="glass slab gold-rule p-8 !pl-10">
         <p className="text-2xl font-extrabold text-navy">Your review is booked.</p>
         <p className="mt-3 text-[17px] leading-relaxed text-muted">
           Check your inbox for a confirmation email and a calendar invite with the meeting link. Bring a rough idea of where your team&apos;s time goes each week.
@@ -80,7 +80,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
         <DetailsFields />
       </fieldset>
 
-      <fieldset className="min-w-0 flex-[1_1_420px] rounded-2xl border border-line bg-soft p-[clamp(20px,3vw,32px)]">
+      <fieldset className="glass min-w-0 flex-[1_1_420px] rounded-[22px] p-[clamp(20px,3vw,32px)]">
         <legend className="sr-only">Pick a time</legend>
         <h2 className="text-2xl font-extrabold text-navy">2. Pick a time</h2>
         <p className="mt-1.5 text-sm text-muted">Times shown in {zoneLabel}. 30 minutes on a video call.</p>
@@ -92,7 +92,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
               {days.map((d) => (
                 <button key={d.key} type="button" aria-pressed={d.key === day?.key}
                   onClick={() => { setDayKey(d.key); setSlot(""); }}
-                  className={`min-w-[72px] shrink-0 rounded-xl border px-2 py-3 text-[13px] font-bold leading-snug transition-colors ${d.key === day?.key ? "border-navy bg-navy text-white" : "border-field bg-white text-navy hover:border-navy"}`}>
+                  className={`min-w-[72px] shrink-0 rounded-2xl border px-2 py-3 text-[13px] font-bold leading-snug transition-colors ${d.key === day?.key ? "border-navy bg-navy text-white" : "border-navy/10 bg-white/80 text-navy hover:border-navy"}`}>
                   {d.weekday}<br />{d.date}
                 </button>
               ))}
@@ -100,7 +100,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
             <div className="mt-4 grid max-h-[260px] grid-cols-3 gap-2 overflow-y-auto pr-1" role="group" aria-label="Choose a time">
               {day?.slots.map((s) => (
                 <button key={s.iso} type="button" aria-pressed={s.iso === slot} onClick={() => setSlot(s.iso)}
-                  className={`min-h-11 rounded-[10px] border px-2 py-2.5 text-sm font-semibold transition-colors ${s.iso === slot ? "border-navy bg-navy text-white" : "border-field bg-white text-navy hover:border-navy"}`}>
+                  className={`min-h-11 rounded-full border px-2 py-2.5 text-sm font-semibold transition-colors ${s.iso === slot ? "border-navy bg-navy text-white" : "border-navy/10 bg-white/80 text-navy hover:border-navy"}`}>
                   {s.label}
                 </button>
               ))}
@@ -121,7 +121,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
 
 export function MessageForm() {
   const [state, action, pending] = useActionState<ActionResult, FormData>(sendMessage, { ok: false });
-  if (state.ok) return <p role="status" className="rounded-xl bg-cream p-5 font-bold text-navy">Thank you. We will reply within one working day.</p>;
+  if (state.ok) return <p role="status" className="gold-rule rounded-xl bg-white/80 p-5 !pl-8 font-bold text-navy">Thank you. We will reply within one working day.</p>;
   return (
     <form action={action} className="relative grid gap-4.5 sm:grid-cols-2">
       <Honeypot />

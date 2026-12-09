@@ -65,7 +65,7 @@ export default function Solutions() {
         lead="Every system we build starts with one process that costs you time or money, and is shaped around how your business already runs."
       />
 
-      <section id="automations" className="section scroll-mt-24">
+      <section id="automations" className="section scroll-mt-28">
         <div className="wrap">
           <div className="flex flex-wrap items-center gap-12">
             <div className="min-w-0 flex-[1_1_460px]">
@@ -82,14 +82,14 @@ export default function Solutions() {
               <li key={a.t} className="card p-7">
                 <h3 className="text-xl font-bold text-navy">{a.t}</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{a.d}</p>
-                <p className="mt-4 text-sm font-bold text-gold-ink">{a.out}</p>
+                <p className="gold-rule mt-4 text-sm font-bold text-navy">{a.out}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="systems" className="section scroll-mt-24 bg-soft">
+      <section id="systems" className="section scroll-mt-28 !pt-0">
         <div className="wrap flex flex-wrap gap-12">
           <div className="min-w-0 flex-[1_1_380px]">
             <SectionHead
@@ -101,7 +101,7 @@ export default function Solutions() {
           <ol className="flex min-w-0 flex-[1_1_560px] flex-col gap-3.5">
             {SYSTEMS.map((s, i) => (
               <li key={s.t} className="card flex items-start gap-4.5 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy font-extrabold text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mark-tile h-11 w-11 shrink-0 font-extrabold text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <div><h3 className="text-[19px] font-bold text-navy">{s.t}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-muted">{s.d}</p></div>
               </li>
             ))}
@@ -109,7 +109,7 @@ export default function Solutions() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section !pt-0">
         <div className="wrap">
           <SectionHead
             eyebrow="By business type"
@@ -118,7 +118,7 @@ export default function Solutions() {
           />
           <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SECTORS.map((x) => (
-              <Link key={x.t} href="/demos" className="card block p-6 no-underline transition-colors hover:border-navy">
+              <Link key={x.t} href="/demos" className="card block p-6 no-underline">
                 <span className="block text-lg font-bold text-navy">{x.t}</span>
                 <span className="mt-2 block text-[14.5px] leading-normal text-muted">{x.d}</span>
               </Link>

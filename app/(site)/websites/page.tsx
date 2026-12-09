@@ -46,7 +46,7 @@ export default async function Websites() {
             <SectionHead eyebrow="Your admin" title="See every lead and booking the moment it arrives."
               lead="This website runs on the same setup. Leads, review bookings and every page you see here are managed from a private dashboard." />
           </div>
-          <div className="min-w-0 flex-[1_1_440px] rounded-[20px] border border-navy-line bg-navy p-5" aria-label="Example admin dashboard with sample data">
+          <div className="glass-dark min-w-0 flex-[1_1_440px] rounded-[26px] p-5" aria-label="Example admin dashboard with sample data">
             <div className="rounded-xl bg-white p-5">
               <p className="text-[13px] font-bold text-navy">Admin dashboard</p>
               <div className="mt-3.5 grid grid-cols-3 gap-2.5">
@@ -67,7 +67,7 @@ export default async function Websites() {
         </div>
       </section>
 
-      <section className="section bg-soft">
+      <section className="section !pt-0">
         <div className="wrap">
           <SectionHead eyebrow="Included in every build" title="More than a page that looks good." />
           <ul className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -79,16 +79,16 @@ export default async function Websites() {
       </section>
 
       {sites.length > 0 && (
-        <section className="section">
+        <section className="section !pt-0">
           <div className="wrap">
             <SectionHead eyebrow="Sites we have built" title="See them live." />
             <div className="mt-11 grid gap-5.5 md:grid-cols-2 lg:grid-cols-3">
               {sites.map((s) => (
                 <div key={s.id} className="card p-5">
                   {s.image_url ? (
-                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-xl border-[6px] border-navy object-cover object-top" loading="lazy" />
+                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-2xl object-cover object-top shadow-[0_0_0_1px_rgba(4,32,77,0.1)]" loading="lazy" />
                   ) : (
-                    <div className="flex h-[210px] items-center justify-center rounded-xl border-[6px] border-navy bg-soft text-2xl font-extrabold text-navy" aria-hidden="true">{s.name}</div>
+                    <div className="flex h-[210px] items-center justify-center rounded-2xl bg-white/70 text-2xl font-extrabold text-navy shadow-[0_0_0_1px_rgba(4,32,77,0.08)_inset]" aria-hidden="true">{s.name}</div>
                   )}
                   <h3 className="mt-4.5 text-[19px] font-bold text-navy">{s.name}</h3>
                   <p className="mt-1.5 text-[14.5px] leading-normal text-muted">{s.summary}</p>
@@ -100,14 +100,14 @@ export default async function Websites() {
         </section>
       )}
 
-      <section className="section bg-soft">
+      <section className="section !pt-0">
         <div className="wrap">
           <SectionHead eyebrow="How a website build runs" title="Four steps, no surprises." />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.t} className="border-t-[3px] border-gold pt-5">
-                <p className="text-sm font-bold text-gold-ink">Step {i + 1}</p>
-                <h3 className="mt-2 text-xl font-bold text-navy">{s.t}</h3>
+              <li key={s.t} className="card p-7">
+                <span className="num-badge h-[34px] w-[34px] text-sm">{i + 1}</span>
+                <h3 className="mt-4 text-xl font-bold text-navy">{s.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
               </li>
             ))}
@@ -115,7 +115,7 @@ export default async function Websites() {
         </div>
       </section>
 
-      <div className="pt-[104px]"><CtaBand title="Ready for a website that brings in work?" /></div>
+      <div className="pt-[clamp(64px,9vw,104px)]"><CtaBand title="Ready for a website that brings in work?" /></div>
     </>
   );
 }
