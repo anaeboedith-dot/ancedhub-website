@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { Check, CtaBand, PageHero } from "@/components/ui";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Live demos",
-  description: "See working automation systems: the Zero-Drop Front Desk, the Clinic Revenue Recovery Engine and No Lead Left Behind.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Live Business Automation Demos",
+  description: "See working automation systems: the Zero-Drop Front Desk, the Clinic Revenue Recovery Engine and No Lead Left Behind, running on sample data.",
+  path: "/demos",
+});
 
 const FEATURES = ["One inbox for every channel", "Reference, owner and deadline", "Instant answers to common questions", "Bookings into real free slots", "Reminders and no-show recovery", "Document chasing", "Escalation before anything is late", "Daily owner report"];
 
@@ -33,8 +36,9 @@ const FLOWS = [
 export default function Demos() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Live demos", path: "/demos" }])} />
       <PageHero
-        eyebrow="Live demos"
+        eyebrow="Live automation demos"
         title="What would change if this ran in your business tomorrow?"
         lead="These are working systems, not slides. Each one runs on sample data, so you can see exactly how it behaves before anything touches your customers."
       />

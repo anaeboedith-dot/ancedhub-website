@@ -1,9 +1,9 @@
 export const SITE = {
   name: "Ancedhub Digital",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://ancedhub.com",
-  tagline: "Business automation and websites",
+  tagline: "Business process automation, software and websites",
   description:
-    "We replace manual work with systems that answer enquiries, book appointments, send reminders and follow up on their own, and build websites that bring the customers in.",
+    "Business process automation for growing businesses: enquiries, bookings, reminders and follow-up handled for you, plus websites and software your team uses.",
   location: "Doha, Qatar",
   registration: "Registered in Nigeria, CAC Business Name No. 9889985.",
   address: "39 Peace Close, NIIT Road, Etegwe, Yenagoa, Bayelsa State, Nigeria",

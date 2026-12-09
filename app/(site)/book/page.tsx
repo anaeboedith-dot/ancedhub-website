@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { BookingForm, MessageForm } from "@/components/BookingForm";
 import CostCalculator from "@/components/CostCalculator";
+import JsonLd from "@/components/JsonLd";
 import { Check } from "@/components/ui";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { buildDays } from "@/lib/availability";
 import { getSettings, getTakenSlots } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Book a free review",
+export const metadata: Metadata = pageMeta({
+  title: "Book a Free Automation Review",
   description: "Book a free 30-minute Automation Needs Review, or work out what manual work costs your business every month.",
-};
+  path: "/book",
+});
 
 const GETS = ["A map of where your team’s time goes", "The first process to automate", "The outcome you can expect", "A fixed quote, no obligation"];
 
@@ -20,6 +23,7 @@ export default async function Book() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Book a free review", path: "/book" }])} />
       <section className="px-[5%] pt-10">
         <div className="wrap glass slab lift-in px-[clamp(24px,5vw,68px)] pb-[clamp(36px,5vw,56px)] pt-[clamp(36px,5vw,56px)]">
           <span className="ring-accent -right-24 -top-40 h-[380px] w-[380px]" aria-hidden="true" />

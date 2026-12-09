@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { FOUNDER, ORG_ID, SERVICES, WEBSITE_ID, serviceLd } from "@/lib/seo";
 import "./globals.css";
 
 const pjs = localFont({
@@ -17,40 +19,85 @@ const pjs = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} | Business automation and websites`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name} | Business Process Automation and Websites`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  openGraph: { type: "website", siteName: SITE.name, locale: "en_GB" },
+  applicationName: SITE.name,
+  authors: [{ name: "Edith Anaebo", url: "https://anaeboedith.com" }],
+  creator: "Edith Anaebo",
+  publisher: SITE.name,
+  keywords: [
+    "business process automation", "workflow automation", "digital transformation", "process optimization",
+    "WhatsApp automation", "front desk automation", "booking automation", "AI agents for business",
+    "website development", "business website with admin dashboard", "software implementation", "helpdesk setup",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_GB", url: "/" },
   twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = { themeColor: "#04204D", width: "device-width", initialScale: 1 };
 
-const orgJsonLd = {
+const siteJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE.name,
-  url: SITE.url,
-  logo: `${SITE.url}/icon.png`,
-  description: SITE.description,
-  email: "hello@ancedhub.com",
-  telephone: "+974 3024 0553",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "39 Peace Close, NIIT Road, Etegwe",
-    addressLocality: "Yenagoa",
-    addressRegion: "Bayelsa State",
-    addressCountry: "NG",
-  },
-  areaServed: "Worldwide",
-  founder: { "@type": "Person", name: "Edith Anaebo", jobTitle: "Business Automation Consultant" },
-  sameAs: ["https://www.linkedin.com/company/ancedhub"],
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": ORG_ID,
+      name: SITE.name,
+      alternateName: "Ancedhub",
+      url: SITE.url,
+      logo: `${SITE.url}/icon.png`,
+      image: `${SITE.url}/opengraph-image.png`,
+      description: SITE.description,
+      slogan: SITE.tagline,
+      email: "hello@ancedhub.com",
+      telephone: "+974 3024 0553",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "39 Peace Close, NIIT Road, Etegwe",
+        addressLocality: "Yenagoa",
+        addressRegion: "Bayelsa State",
+        addressCountry: "NG",
+      },
+      areaServed: { "@type": "Place", name: "Worldwide" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: "hello@ancedhub.com",
+        telephone: "+974 3024 0553",
+        areaServed: "Worldwide",
+        availableLanguage: ["English"],
+      },
+      knowsAbout: [
+        "Business process automation", "Workflow automation", "Digital transformation", "Process optimization",
+        "WhatsApp Business automation", "Appointment booking automation", "Lead follow-up automation",
+        "Website development", "Helpdesk setup", "Business software implementation", "Team training",
+      ],
+      founder: FOUNDER,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Business automation, software and website services",
+        itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: serviceLd(s) })),
+      },
+      sameAs: ["https://www.linkedin.com/company/ancedhub"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: "en",
+      publisher: { "@id": ORG_ID },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={pjs.variable}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <JsonLd data={siteJsonLd} />
         {children}
       </body>
     </html>

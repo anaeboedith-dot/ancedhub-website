@@ -1,37 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import { AUTOS, SECTORS, SYSTEMS } from "@/lib/offer";
+import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Solutions",
-  description: "Automations for front desks, bookings, follow-up, documents, payments and reporting, plus helpdesk and software setup with team training.",
-};
-
-const AUTOS = [
-  { t: "Front desk and enquiries", d: "Every WhatsApp message, call, walk-in and email logged in one place with an owner and a deadline.", out: "No enquiry left unanswered" },
-  { t: "Bookings and reminders", d: "Appointments booked into real free slots, with reminders and one-tap reschedule.", out: "Fewer no-shows and double bookings" },
-  { t: "Lead follow-up and intake", d: "New leads greeted at any hour, qualified with a few questions and booked for a call.", out: "Leads followed up the same day" },
-  { t: "Document collection", d: "Missing documents requested, tracked and chased until the file is complete.", out: "Complete files without the chasing" },
-  { t: "Payments and invoices", d: "Payment reminders sent on schedule and balances tracked without spreadsheets.", out: "Money collected on time" },
-  { t: "Owner reports", d: "A daily summary of what came in, what was handled and what is waiting.", out: "Answers without asking anyone" },
-];
-
-const SYSTEMS = [
-  { t: "Helpdesk setup", d: "One place for every customer message, with roles, routing, service targets and saved replies." },
-  { t: "Business software setup", d: "The right tools chosen and configured around your process, with your existing records moved across." },
-  { t: "Team training", d: "Hands-on training for each role, so the system becomes how your team works every day." },
-];
-
-const SECTORS = [
-  { t: "Clinics", d: "Recover missed appointments and unbooked treatment plans." },
-  { t: "Spas and salons", d: "Bookings, reminders and rebooking that run on their own." },
-  { t: "Gyms", d: "Member requests, renewals and class bookings handled on time." },
-  { t: "Retail and online stores", d: "Orders, questions and returns managed from one place." },
-  { t: "Logistics", d: "Document checks and shipment updates without manual chasing." },
-  { t: "Recruitment agencies", d: "Candidate documents collected, checked and tracked." },
-  { t: "Facility management", d: "Jobs, staff and client requests run from one desk." },
-  { t: "Professional services", d: "Client intake, onboarding and follow-up handled for you." },
-];
+export const metadata: Metadata = pageMeta({
+  title: "Workflow Automation and Software Setup",
+  description: "Automate enquiries, bookings, follow-up, documents, payments and reporting, and get business software set up with your team trained to use it.",
+  path: "/solutions",
+});
 
 function PhoneReminder() {
   return (
@@ -59,10 +37,18 @@ function PhoneReminder() {
 export default function Solutions() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Solutions", path: "/solutions" }])} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Business process automation and software services",
+        itemListElement: [...AUTOS.map((a) => ({ t: a.t, d: `${a.d} ${a.out}.`, path: "/solutions#automations" })), ...SYSTEMS.map((s) => ({ t: s.t, d: s.d, path: "/solutions#systems" }))]
+          .map((x, i) => ({ "@type": "ListItem", position: i + 1, item: serviceLd({ name: x.t, description: x.d, path: x.path }) })),
+      }} />
       <PageHero
-        eyebrow="Solutions"
+        eyebrow="Business process automation and software"
         title="Which part of your week would you hand over first?"
-        lead="Every system we build starts with one process that costs you time or money, and is shaped around how your business already runs."
+        lead="Business process automation and optimization, shaped around how your business already runs. Every system we build starts with one process that costs you time or money."
       />
 
       <section id="automations" className="section scroll-mt-28">
@@ -70,7 +56,7 @@ export default function Solutions() {
           <div className="flex flex-wrap items-center gap-12">
             <div className="min-w-0 flex-[1_1_460px]">
               <SectionHead
-                eyebrow="Automations"
+                eyebrow="Workflow automation"
                 title="The repetitive work, handled on its own."
                 lead="Your customers keep using the channels they already use, like WhatsApp. The difference is that every message gets a fast, correct answer and a next step, without someone on your team typing it."
               />
@@ -93,7 +79,7 @@ export default function Solutions() {
         <div className="wrap flex flex-wrap gap-12">
           <div className="min-w-0 flex-[1_1_380px]">
             <SectionHead
-              eyebrow="Systems set up and adopted"
+              eyebrow="Software set up and adopted"
               title="Software your team actually uses."
               lead="Most software fails because it was never set up around the business or the people using it. We configure it, move your data across and train your team until they are confident."
             />

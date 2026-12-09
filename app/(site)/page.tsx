@@ -2,10 +2,19 @@ import Link from "next/link";
 import LiveFeed from "@/components/LiveFeed";
 import NextSlot from "@/components/NextSlot";
 import { buildDays } from "@/lib/availability";
+import type { Metadata } from "next";
 import { CtaBand } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { getSettings, getTakenSlots, getTestimonials } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = pageMeta({
+  title: "Ancedhub Digital | Business Process Automation and Websites",
+  absolute: true,
+  description: SITE.description,
+  path: "/",
+});
 
 const PAINS = [
   { t: "Customers wait hours for a reply", d: "By the time someone answers, they have booked elsewhere." },
@@ -17,17 +26,17 @@ const PAINS = [
 ];
 
 const PILLARS = [
-  { t: "Automations", d: "Systems that answer, book, remind, chase and report on their own, connected to the tools you already use.", cta: "Explore automations", href: "/solutions#automations" },
-  { t: "Websites", d: "Premium websites with their own admin, lead inbox and online booking, so the site brings work in.", cta: "Explore websites", href: "/websites" },
-  { t: "Systems set up and adopted", d: "Helpdesks and business software configured around how you work, with your team trained until it sticks.", cta: "Explore systems", href: "/solutions#systems" },
+  { t: "Process automation", d: "Systems that answer, book, remind, chase and report on their own, connected to the tools you already use.", cta: "Explore automations", href: "/solutions#automations" },
+  { t: "Website development", d: "Premium websites with their own admin, lead inbox and online booking, so the site brings work in.", cta: "Explore websites", href: "/websites" },
+  { t: "Software set up and adopted", d: "Helpdesks and business software configured around how you work, with your team trained until it sticks.", cta: "Explore systems", href: "/solutions#systems" },
 ];
 
 
 const ICON = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 const PILLAR_ICON: Record<string, React.ReactNode> = {
-  Automations: <svg {...ICON}><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" /></svg>,
-  Websites: <svg {...ICON}><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" /></svg>,
-  "Systems set up and adopted": <svg {...ICON}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>,
+  "Process automation": <svg {...ICON}><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" /></svg>,
+  "Website development": <svg {...ICON}><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" /></svg>,
+  "Software set up and adopted": <svg {...ICON}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>,
 };
 
 export default async function Home() {
@@ -43,7 +52,7 @@ export default async function Home() {
         <div className="wrap glass slab lift-in flex flex-wrap items-center gap-12 px-[clamp(24px,5vw,64px)] py-[clamp(36px,5vw,64px)]">
           <span className="ring-accent -right-44 -top-64 h-[360px] w-[360px]" aria-hidden="true" />
           <div className="relative min-w-0 flex-[1_1_520px]">
-            <p className="eyebrow">Business automation and websites</p>
+            <p className="eyebrow">Business process automation, software and websites</p>
             <h1 className="h1 mt-5">Still running your business on WhatsApp chats, spreadsheets and memory?</h1>
             <p className="lead mt-6 max-w-[590px]">
               We replace that manual work with systems that answer enquiries, book appointments, send reminders and follow up on their own, and build websites that bring the customers in, so your team is no longer overworked.
@@ -94,6 +103,9 @@ export default async function Home() {
         <div className="wrap">
           <p className="eyebrow">What we do</p>
           <h2 className="h2 mt-4 max-w-[760px]">Three ways we take the manual work off your plate.</h2>
+          <p className="mt-4 max-w-[760px] text-[17px] leading-[1.65] text-muted">
+            Digital transformation does not have to mean replacing everything at once. We start with the one process that costs you the most time or money, automate it, train your team to run it, then move to the next.
+          </p>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {PILLARS.map((p) => (
               <Link key={p.t} href={p.href} className="card group flex flex-col gap-3.5 p-8 no-underline">

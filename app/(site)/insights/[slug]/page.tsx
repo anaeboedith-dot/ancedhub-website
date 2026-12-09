@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
+import JsonLd from "@/components/JsonLd";
+import { FOUNDER, ORG_ID, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +12,15 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return { title: "Article not found" };
-  return { title: p.title, description: p.excerpt, openGraph: { type: "article", title: p.title, description: p.excerpt } };
+  return pageMeta({
+    title: p.title,
+    absolute: p.title.length > 42,
+    description: p.excerpt,
+    path: `/insights/${p.slug}`,
+    type: "article",
+    publishedTime: p.published_at,
+    modifiedTime: p.updated_at,
+  });
 }
 
 export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
@@ -23,13 +33,17 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
     description: p.excerpt,
     datePublished: p.published_at,
     dateModified: p.updated_at,
-    author: { "@type": "Person", name: "Edith Anaebo" },
-    publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/icon.png` } },
+    articleSection: p.category,
+    inLanguage: "en",
+    image: `${SITE.url}/opengraph-image.png`,
+    author: FOUNDER,
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/icon.png` } },
     mainEntityOfPage: `${SITE.url}/insights/${p.slug}`,
   };
   return (
     <article className="px-[5%] pb-[88px] pt-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbLd([{ name: "Insights", path: "/insights" }, { name: p.title, path: `/insights/${p.slug}` }])} />
       <div className="mx-auto max-w-[760px]">
         <Link href="/insights" className="link text-[14.5px]">Back to Insights</Link>
         <p className="eyebrow mt-7">{p.category} · {p.read_minutes} min read</p>

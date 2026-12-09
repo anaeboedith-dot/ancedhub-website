@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import { FOUNDER, ORG_ID, breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Ancedhub Digital helps growing businesses replace manual, repetitive work with systems their teams actually use.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "About Ancedhub Digital | Founder Edith Anaebo",
+  absolute: true,
+  description: "Ancedhub Digital helps growing businesses worldwide replace manual work with automation, software their teams use and websites that bring customers in.",
+  path: "/about",
+});
 
 const VALUES = [
   { t: "One process first", d: "We start where you lose the most time or money, and prove it works before going further." },
@@ -17,6 +21,8 @@ const VALUES = [
 export default function About() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "About", path: "/about" }])} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: "https://ancedhub.com/about", about: { "@id": ORG_ID }, mainEntity: { ...FOUNDER, image: "https://ancedhub.com/edith-anaebo.webp", worksFor: { "@id": ORG_ID } } }} />
       <PageHero eyebrow="About" title="Systems built by someone who has run the desk."
         lead="Ancedhub Digital helps growing businesses replace manual, repetitive work with systems their teams actually use, and websites that bring the customers in." />
 

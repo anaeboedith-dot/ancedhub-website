@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "How Ancedhub Digital collects, uses and protects your information." };
+export const metadata: Metadata = pageMeta({ title: "Privacy policy", description: "How Ancedhub Digital collects, uses and protects your information, and the choices you have.", path: "/privacy" });
 
 export default function Privacy() {
   return (

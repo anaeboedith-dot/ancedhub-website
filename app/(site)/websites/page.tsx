@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { getCaseStudies } from "@/lib/data";
+import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Websites",
-  description: "Premium websites with their own admin dashboard, lead inbox and online booking, built to bring in work.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Website Development with Admin and Booking",
+  description: "Premium business websites with an admin dashboard, lead inbox and online booking, so your site brings in work. Mobile-first, fast and search-ready.",
+  path: "/websites",
+});
 
 const FEATURES = [
   { t: "Admin dashboard", d: "Log in to see leads, bookings and site activity in one place." },
@@ -35,7 +38,17 @@ export default async function Websites() {
   const sites = (await getCaseStudies()).filter((c) => c.kind === "Website");
   return (
     <>
-      <PageHero eyebrow="Websites" title="Does your website bring you work, or just sit there?"
+      <JsonLd data={breadcrumbLd([{ name: "Websites", path: "/websites" }])} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        ...serviceLd({ name: "Website development", description: "Premium business websites with their own admin dashboard, lead inbox and online booking, so the site captures customers and the owner runs it without calling a developer.", path: "/websites" }),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Included in every website build",
+          itemListElement: FEATURES.map((f) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: f.t, description: f.d } })),
+        },
+      }} />
+      <PageHero eyebrow="Website development" title="Does your website bring you work, or just sit there?"
         lead="We build premium websites with their own admin dashboard, lead inbox and online booking, so the site captures customers and you run it without calling a developer.">
         <Link href="/book" className="btn btn-gold mt-8">Book a free review</Link>
       </PageHero>

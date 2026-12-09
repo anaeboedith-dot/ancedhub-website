@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import { getCaseStudy } from "@/lib/data";
+import { ORG_ID, breadcrumbLd, pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { renderMarkdown } from "@/lib/markdown";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +13,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = await getCaseStudy((await params).slug);
   if (!c) return { title: "Project not found" };
-  return { title: c.name, description: c.summary };
+  const title = `${c.name}: ${c.is_demo ? `${c.kind} demo` : `${c.kind} case study`}`;
+  return pageMeta({ title, absolute: title.length > 42, description: c.summary, path: `/work/${c.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,6 +22,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!c) notFound();
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Our work", path: "/work" }, { name: c.name, path: `/work/${c.slug}` }])} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: c.name,
+        headline: `${c.name}: ${c.is_demo ? `${c.kind} demo` : `${c.kind} case study`}`,
+        description: c.summary,
+        about: c.business_type,
+        genre: c.kind,
+        url: `${SITE.url}/work/${c.slug}`,
+        ...(c.image_url ? { image: c.image_url } : {}),
+        creator: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+      }} />
       <section className="px-[5%] pt-10">
         <div className="wrap glass slab lift-in px-[clamp(24px,5vw,68px)] pb-[clamp(36px,5vw,56px)] pt-[clamp(32px,4vw,48px)]">
           <span className="ring-accent -right-24 -top-40 h-[380px] w-[380px]" aria-hidden="true" />

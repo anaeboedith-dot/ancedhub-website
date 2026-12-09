@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/Forms";
 import InsightsGrid from "@/components/InsightsGrid";
+import JsonLd from "@/components/JsonLd";
 import { PageHero } from "@/components/ui";
 import { getPosts } from "@/lib/data";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { POST_CATEGORIES } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Insights",
-  description: "Practical reads for business owners on automation, operations and websites.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Business Automation Insights and Guides",
+  description: "Practical guides on process automation, digital transformation, operations, software and websites, each ending with a step you can act on this week.",
+  path: "/insights",
+});
 
 export default async function Insights() {
   const posts = await getPosts();
@@ -18,7 +21,8 @@ export default async function Insights() {
   const cats = POST_CATEGORIES.filter((c) => posts.some((p) => p.category === c));
   return (
     <>
-      <PageHero eyebrow="Insights" title="Is your team busy, or is it productive?"
+      <JsonLd data={breadcrumbLd([{ name: "Insights", path: "/insights" }])} />
+      <PageHero eyebrow="Automation and digital transformation insights" title="Is your team busy, or is it productive?"
         lead="Practical reads for business owners on automation, operations and websites. No jargon, and every piece ends with something you can act on this week." />
 
       {featured && (
