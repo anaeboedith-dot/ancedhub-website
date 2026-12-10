@@ -36,7 +36,7 @@ export default async function Blog() {
             </div>
             <div className="navy flex min-w-0 flex-[1_1_380px] flex-col justify-center gap-3 bg-[radial-gradient(120%_120%_at_80%_0%,#1B4A8F_0%,#0B2C5E_45%,#04204D_100%)] p-[clamp(28px,4vw,44px)]">
               <span className="mb-1 text-[14px] font-bold text-gold">Four questions to ask about any task:</span>
-              {["Does it happen every week?", "Does it follow the same steps?", "Does it cost you when it is late?", "Does it pull a skilled person off real work?"].map((q, i) => (
+              {["Does it happen every week?", "Does it follow the same steps every time?", "Does it cost you money when it is late?", "Does it take a skilled person away from important work?"].map((q, i) => (
                 <span key={q} className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] font-semibold text-white">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-[13px] font-extrabold text-navy">{i + 1}</span>{q}
                 </span>
