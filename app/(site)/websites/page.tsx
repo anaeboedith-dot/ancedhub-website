@@ -13,19 +13,19 @@ export const metadata: Metadata = pageMeta({
 });
 
 const FEATURES = [
-  { t: "Admin dashboard", d: "Log in to see leads, bookings and site activity in one place." },
-  { t: "Lead inbox", d: "Every form, booking and enquiry saved, sorted and sent to you instantly." },
-  { t: "Online booking", d: "Visitors pick a time that suits you, with confirmations and reminders sent for you." },
-  { t: "Edit your own content", d: "Change text, images, services and case studies yourself, no code needed." },
-  { t: "Fast on every phone", d: "Designed for mobile first and built to load in about a second." },
-  { t: "Search-ready and secure", d: "Set up for search engines, protected from spam, and served over a secure connection." },
+  { t: "A private dashboard", d: "Log in to see your enquiries, bookings and website visits in one place, from your phone or computer." },
+  { t: "One inbox for every enquiry", d: "Every form and booking is saved, sorted and sent to you straight away, so you never miss a customer." },
+  { t: "Online booking", d: "Visitors choose a time that suits you, and the confirmation and reminder emails are sent for you." },
+  { t: "Edit it yourself", d: "Change your text, images, services and projects yourself, with no code and no waiting for a developer." },
+  { t: "Fast on every phone", d: "Designed for mobile first, because that is where most of your visitors will find you, and built to load quickly." },
+  { t: "Ready for Google, and secure", d: "Set up so search engines can find and understand your pages, protected from spam and served over a secure connection." },
 ];
 
 const STEPS = [
-  { t: "Understand", d: "Your customers, your offer and what the site needs to do for you." },
-  { t: "Design", d: "You see and approve the pages before anything is built." },
-  { t: "Build and test", d: "Built, tested on every screen size and checked for speed." },
-  { t: "Launch and hand over", d: "Live on your domain, with a walkthrough of your admin." },
+  { t: "We get to know your business", d: "We learn about your customers, what you sell and what the website needs to do for you." },
+  { t: "You approve the design", d: "You see every page and approve it before we start building anything." },
+  { t: "We build and test it", d: "We build the site and test it on phones, tablets and computers to make sure it is fast and works well." },
+  { t: "Launch and handover", d: "The site goes live on your own domain, and we walk you through your dashboard so you can run it yourself." },
 ];
 
 const LEADS = [
@@ -48,22 +48,23 @@ export default async function Websites() {
           itemListElement: FEATURES.map((f) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: f.t, description: f.d } })),
         },
       }} />
-      <PageHero eyebrow="Website development" title="Does your website bring you work, or just sit there?"
-        lead="We build premium websites with their own admin dashboard, lead inbox and online booking, so the site captures customers and you run it without calling a developer.">
-        <Link href="/book" className="btn btn-gold mt-8">Book a free review</Link>
+      <PageHero eyebrow="Website development" title="Websites that bring in customers and are easy for you to run."
+        lead="We build fast, professional websites with online booking and a private dashboard. Every enquiry lands in one inbox, and you can update your own text and images without calling a developer.">
+        <Link href="/book" className="btn btn-navy mt-8">Book a free call about your website</Link>
+        <p className="btn-note">Tell us about your business and what you need the website to do. We will show you what is possible and give you a fixed price, with no obligation.</p>
       </PageHero>
 
       <section className="section">
         <div className="wrap flex flex-wrap items-center gap-12">
           <div className="min-w-0 flex-[1_1_460px]">
-            <SectionHead eyebrow="Your admin" title="See every lead and booking the moment it arrives."
-              lead="This website runs on the same setup. Leads, review bookings and every page you see here are managed from a private dashboard." />
+            <SectionHead eyebrow="Your private dashboard" title="See every new enquiry and booking as soon as it arrives."
+              lead="The website you are reading now runs on the same setup we build for clients. Every enquiry, booking and page here is managed from a private dashboard that only the owner can log into. The example on the right uses sample data." />
           </div>
           <div className="glass-dark min-w-0 flex-[1_1_440px] rounded-[26px] p-5" aria-label="Example admin dashboard with sample data">
             <div className="surface-light rounded-xl bg-white p-5">
-              <p className="text-[13px] font-bold text-navy">Admin dashboard</p>
+              <p className="text-[13px] font-bold text-navy">Your dashboard</p>
               <div className="mt-3.5 grid grid-cols-3 gap-2.5">
-                {[["New leads", "12"], ["Bookings", "5"], ["Page views", "1,240"]].map(([k, v]) => (
+                {[["New enquiries", "12"], ["Bookings", "5"], ["Page visits", "1,240"]].map(([k, v]) => (
                   <div key={k} className="rounded-[10px] bg-soft p-3"><p className="text-xs text-muted">{k}</p><p className="mt-1 text-[22px] font-extrabold text-navy">{v}</p></div>
                 ))}
               </div>
@@ -82,10 +83,10 @@ export default async function Websites() {
 
       <section className="section !pt-0">
         <div className="wrap">
-          <SectionHead eyebrow="Included in every build" title="More than a page that looks good." />
+          <SectionHead eyebrow="Included in every website" title="Everything your website needs to bring in work, not just look good." />
           <ul className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
-              <li key={f.t} className="card p-7"><h3 className="text-xl font-bold text-white">{f.t}</h3><p className="mt-2.5 text-[15px] leading-relaxed text-muted">{f.d}</p></li>
+              <li key={f.t} className="card p-7"><h3 className="text-xl font-bold">{f.t}</h3><p className="mt-2.5 text-[15.5px] leading-relaxed text-muted">{f.d}</p></li>
             ))}
           </ul>
         </div>
@@ -94,18 +95,18 @@ export default async function Websites() {
       {sites.length > 0 && (
         <section className="section !pt-0">
           <div className="wrap">
-            <SectionHead eyebrow="Sites we have built" title="See them live." />
+            <SectionHead eyebrow="Websites we have built" title="Visit them and see for yourself." />
             <div className="mt-11 grid gap-5.5 md:grid-cols-2 lg:grid-cols-3">
               {sites.map((s) => (
                 <div key={s.id} className="card p-5">
                   {s.image_url ? (
-                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-2xl object-cover object-top shadow-[0_0_0_1px_rgba(255,255,255,0.12)]" loading="lazy" />
+                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-2xl object-cover object-top shadow-[0_0_0_1px_rgba(4,32,77,0.08)]" loading="lazy" />
                   ) : (
-                    <div className="flex h-[210px] items-center justify-center rounded-2xl bg-white/[0.05] text-2xl font-extrabold text-white shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset]" aria-hidden="true">{s.name}</div>
+                    <div className="flex h-[210px] items-center justify-center rounded-2xl bg-tint text-2xl font-extrabold text-head shadow-[0_0_0_1px_rgba(4,32,77,0.08)_inset]" aria-hidden="true">{s.name}</div>
                   )}
-                  <h3 className="mt-4.5 text-[19px] font-bold text-white">{s.name}</h3>
+                  <h3 className="mt-4.5 text-[19px] font-bold">{s.name}</h3>
                   <p className="mt-1.5 text-[14.5px] leading-normal text-muted">{s.summary}</p>
-                  {s.link_url && <a href={s.link_url} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block">Visit the site</a>}
+                  {s.link_url && <a href={s.link_url} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block">Visit the website (opens in a new tab)</a>}
                 </div>
               ))}
             </div>
@@ -115,12 +116,12 @@ export default async function Websites() {
 
       <section className="section !pt-0">
         <div className="wrap">
-          <SectionHead eyebrow="How a website build runs" title="Four steps, no surprises." />
+          <SectionHead eyebrow="How a website project works" title="Four clear steps from the first call to launch day." />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.t} className="card p-7">
                 <span className="num-badge h-[34px] w-[34px] text-sm">{i + 1}</span>
-                <h3 className="mt-4 text-xl font-bold text-white">{s.t}</h3>
+                <h3 className="mt-4 text-xl font-bold">{s.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
               </li>
             ))}
@@ -128,7 +129,7 @@ export default async function Websites() {
         </div>
       </section>
 
-      <div className="pt-[clamp(64px,9vw,104px)]"><CtaBand title="Ready for a website that brings in work?" /></div>
+      <div className="pt-[clamp(64px,9vw,104px)]"><CtaBand title="Ready for a website that brings in work?" lead="Book a free 30-minute call. Tell us about your business and we will show you what your new website could do for it." primary={{ label: "Book a free call about your website", href: "/book" }} /></div>
     </>
   );
 }

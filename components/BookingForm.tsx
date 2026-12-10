@@ -62,10 +62,10 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
 
   if (state.ok) {
     return (
-      <div role="status" className="glass slab gold-rule p-8 !pl-10">
-        <p className="text-2xl font-extrabold text-white">Your review is booked.</p>
+      <div role="status" className="panel-gold slab gold-rule p-8 !pl-10">
+        <p className="text-2xl font-extrabold text-head">Your call is booked.</p>
         <p className="mt-3 text-[17px] leading-relaxed text-muted">
-          Check your inbox for a confirmation email and a calendar invite with the meeting link. Bring a rough idea of where your team&apos;s time goes each week.
+          Check your inbox for a confirmation email and a calendar invite with the video call link. Before the call, think about the tasks that take up most of your team&apos;s week.
         </p>
       </div>
     );
@@ -76,14 +76,14 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
       <Honeypot />
       <fieldset className="card grid min-w-0 flex-[1_1_520px] gap-4.5 p-[clamp(20px,3vw,32px)] sm:grid-cols-2">
         <legend className="sr-only">About your business</legend>
-        <h2 className="text-2xl font-extrabold text-white sm:col-span-2">1. About your business</h2>
+        <h2 className="text-2xl font-extrabold sm:col-span-2">1. Tell us about your business</h2>
         <DetailsFields />
       </fieldset>
 
-      <fieldset className="glass min-w-0 flex-[1_1_420px] rounded-[22px] p-[clamp(20px,3vw,32px)]">
+      <fieldset className="panel-navy min-w-0 flex-[1_1_420px] rounded-[22px] p-[clamp(20px,3vw,32px)]">
         <legend className="sr-only">Pick a time</legend>
-        <h2 className="text-2xl font-extrabold text-white">2. Pick a time</h2>
-        <p className="mt-1.5 text-sm text-muted">Times shown in {zoneLabel}. 30 minutes on a video call.</p>
+        <h2 className="text-2xl font-extrabold">2. Choose a time</h2>
+        <p className="mt-1.5 text-sm text-muted">Times are shown in {zoneLabel}. The call is 30 minutes on video.</p>
         {days.length === 0 ? (
           <p className="mt-5 font-semibold text-white">No times are open right now. Send us a message below and we will find one.</p>
         ) : (
@@ -113,7 +113,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
         <button type="submit" disabled={pending || !slot} className="btn btn-gold mt-4 w-full">
           {pending ? "Booking..." : chosen && day ? `Confirm ${day.weekday} ${day.date}, ${chosen.label}` : "Choose a time to continue"}
         </button>
-        <p className="mt-3 text-[13px] text-muted">You get a confirmation email and a calendar invite with the meeting link.</p>
+        <p className="mt-3 text-[13px] leading-relaxed text-muted">After you confirm, you will get an email and a calendar invite with the video call link.</p>
       </fieldset>
     </form>
   );
@@ -121,7 +121,7 @@ export function BookingForm({ days: serverDays, timezoneLabel }: { days: Day[]; 
 
 export function MessageForm() {
   const [state, action, pending] = useActionState<ActionResult, FormData>(sendMessage, { ok: false });
-  if (state.ok) return <p role="status" className="gold-rule rounded-xl bg-white/[0.06] p-5 !pl-8 font-bold text-white">Thank you. We will reply within one working day.</p>;
+  if (state.ok) return <p role="status" className="gold-rule rounded-xl bg-tint p-5 !pl-8 font-bold text-head">Thank you. We will reply within one working day.</p>;
   return (
     <form action={action} className="relative grid gap-4.5 sm:grid-cols-2">
       <Honeypot />

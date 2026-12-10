@@ -13,11 +13,11 @@ export const SITE = {
 
 export const NAV = [
   { label: "Home", href: "/" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Services", href: "/services" },
+  { label: "Websites", href: "/websites" },
   { label: "Live demos", href: "/demos" },
   { label: "Our work", href: "/work" },
-  { label: "Websites", href: "/websites" },
-  { label: "Insights", href: "/insights" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ];
 

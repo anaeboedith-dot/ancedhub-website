@@ -6,7 +6,7 @@ import { requireAdmin } from "@/lib/supabase-server";
 export const metadata = { title: "Content" };
 
 const TYPES = [
-  { key: "posts", label: "Insights articles", newLabel: "New article", href: "/admin/content/posts/new" },
+  { key: "posts", label: "Blog articles", newLabel: "New article", href: "/admin/content/posts/new" },
   { key: "cases", label: "Case studies", newLabel: "New case study", href: "/admin/content/cases/new" },
   { key: "testimonials", label: "Testimonials", newLabel: "", href: "" },
 ];

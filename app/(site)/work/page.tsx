@@ -18,14 +18,14 @@ export default async function Work() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Our work", path: "/work" }])} />
       <PageHero
-        eyebrow="Automation, software and website projects"
-        title="Businesses that stopped doing it all by hand."
-        lead="Automations, helpdesks, websites, online stores and custom software, delivered and handed over with the team trained to run them."
+        eyebrow="Our work"
+        title="Projects we have delivered, and what changed for each business."
+        lead="Automations, customer service helpdesks, websites, online stores and custom software, each one handed over with the team trained to run it. Use the buttons below to show the type of project you are interested in, then open any project to see what we did and the result."
       />
       <section className="px-[5%] pb-[104px] pt-[72px]">
         <div className="wrap"><WorkGrid items={items} /></div>
       </section>
-      <CtaBand title="Want results like these in your business?" />
+      <CtaBand title="Want results like these in your business?" lead="Book a free 30-minute call and we will show you what a project like this would look like for you, and what it would change." />
     </>
   );
 }

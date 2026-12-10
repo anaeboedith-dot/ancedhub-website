@@ -19,14 +19,14 @@ export function FormError({ state }: { state: ActionResult }) {
 
 export function NewsletterForm() {
   const [state, action, pending] = useActionState<ActionResult, FormData>(subscribe, { ok: false });
-  if (state.ok) return <p role="status" className="flex-[1_1_420px] text-[17px] font-bold text-navy">You are subscribed. The next guide lands in your inbox soon.</p>;
+  if (state.ok) return <p role="status" className="flex-[1_1_420px] text-[17px] font-bold text-head">You are subscribed. The next guide will arrive in your inbox soon.</p>;
   return (
     <form action={action} className="relative flex min-w-0 flex-[1_1_420px] flex-wrap items-end gap-2.5">
       <Honeypot />
       <label className="field-label min-w-[220px] flex-1">Email address
         <input type="email" name="email" required autoComplete="email" className="field" />
       </label>
-      <button type="submit" disabled={pending} className="btn btn-navy">{pending ? "Subscribing..." : "Subscribe"}</button>
+      <button type="submit" disabled={pending} className="btn btn-navy">{pending ? "Signing you up..." : "Send me the monthly guide"}</button>
       <div className="w-full"><FormError state={state} /></div>
     </form>
   );

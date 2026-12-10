@@ -18,6 +18,13 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
+  async redirects() {
+    return [
+      { source: "/insights", destination: "/blog", permanent: true },
+      { source: "/insights/:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/solutions", destination: "/services", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

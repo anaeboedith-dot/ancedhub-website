@@ -8,7 +8,7 @@ export default function Privacy() {
     <article className="px-[5%] pb-24 pt-16">
       <div className="prose-site mx-auto max-w-[760px]">
         <p className="eyebrow">Last updated 2 December 2026</p>
-        <h1 className="h1-page !mt-3 text-white">Privacy policy</h1>
+        <h1 className="h1-page !mt-3">Privacy policy</h1>
         <p>Ancedhub Digital (&quot;we&quot;, &quot;us&quot;) runs this website. This policy explains what information we collect through it, why, and the choices you have. We are based in Doha, Qatar, and registered in Nigeria (CAC Business Name No. 9889985).</p>
         <h2>What we collect</h2>
         <ul>
@@ -20,7 +20,7 @@ export default function Privacy() {
         </ul>
         <h2>How we use it</h2>
         <ul>
-          <li>To reply to you, arrange and hold your review call, and send the breakdown or information you asked for.</li>
+          <li>To reply to you, arrange and hold your call with us, and send the breakdown or information you asked for.</li>
           <li>To send our newsletter, only if you subscribed. Every email has a way to unsubscribe.</li>
           <li>To understand which pages help visitors, so we can improve the site.</li>
         </ul>

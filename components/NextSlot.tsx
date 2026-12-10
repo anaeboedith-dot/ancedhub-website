@@ -33,7 +33,7 @@ export default function NextSlot({ iso }: { iso: string | null }) {
         <Link href="/book" className="group inline-flex items-center gap-2.5 no-underline">
           <span className="pulse inline-block h-2.5 w-2.5 rounded-full bg-[#12A27A]" aria-hidden="true" />
           <span>
-            Next free review: <span className="font-bold text-white underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-white">{label}</span>
+            Next free call: <span className="font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">{label}</span>
           </span>
         </Link>
       )}

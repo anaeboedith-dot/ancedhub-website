@@ -49,7 +49,7 @@ export default function CostCalculator() {
           <span className="text-[15px] font-semibold text-white">What manual work costs you each month</span>
           <span className="text-[28px] font-extrabold text-white">{fmt(total)}</span>
         </div>
-        <p className="mt-2 text-[12.5px] text-muted">This is what you lose today by doing things by hand. It is not our fee. You get a fixed quote only after the free review.</p>
+        <p className="mt-2 text-[12.5px] text-muted">This is what you lose today by doing things by hand. It is not our fee. You only get a fixed price from us after the free call, if you want to go ahead.</p>
       </div>
 
       {state.ok ? (

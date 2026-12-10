@@ -16,7 +16,7 @@ export default function WorkGrid({ items }: { items: CaseStudy[] }) {
   const shown = items.filter((c) => kind === "All" || c.kind === kind);
   return (
     <>
-      <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2.5">
+      <div role="group" aria-label="Show projects by type" className="flex flex-wrap gap-2.5">
         {KINDS.map((k) => (
           <button
             key={k}
@@ -42,12 +42,12 @@ export default function WorkGrid({ items }: { items: CaseStudy[] }) {
             <div className="flex flex-1 flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2.5">
                 <span className="text-[13px] font-bold text-gold-ink">{c.business_type}</span>
-                <span className="chip bg-white/10 text-white">{c.is_demo ? `${c.kind} demo` : c.kind}</span>
+                <span className="chip bg-tint text-head">{c.is_demo ? `${c.kind} demo` : c.kind}</span>
               </div>
-              <h3 className="mt-1 text-xl font-bold text-white">{c.name}</h3>
+              <h3 className="mt-1 text-xl font-bold">{c.name}</h3>
               <p className="text-[15px] leading-relaxed text-muted">{c.summary}</p>
-              {c.result && <p className="mt-1.5 text-[15px] font-bold text-white">{c.result}</p>}
-              <span className="mt-auto pt-2.5 text-[15px] font-bold text-white underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-white">Read the case study</span>
+              {c.result && <p className="gold-rule mt-1.5 text-[15px] font-bold text-head">{c.result}</p>}
+              <span className="mt-auto pt-2.5 text-[15px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">See what we did</span>
             </div>
           </Link>
         ))}

@@ -102,7 +102,7 @@ export async function savePost(_: SaveState, f: FormData): Promise<SaveState> {
     newId = res.data?.id;
   }
   if (error) return { error: /duplicate|unique/i.test(error.message) ? "Another post already uses this web address. Change the slug." : "Could not save the post." };
-  revalidatePath("/insights", "layout");
+  revalidatePath("/blog", "layout");
   revalidatePath("/admin", "layout");
   if (id === "new" || !id) redirect(`/admin/content/posts/${newId}?saved=1`);
   return { ok: true, message: status === "published" ? "Saved and published." : "Saved as draft." };
@@ -111,7 +111,7 @@ export async function savePost(_: SaveState, f: FormData): Promise<SaveState> {
 export async function deletePost(f: FormData) {
   const { supabase } = await requireAdmin();
   await supabase.from("posts").delete().eq("id", s(f, "id"));
-  revalidatePath("/insights", "layout");
+  revalidatePath("/blog", "layout");
   redirect("/admin/content?type=posts");
 }
 

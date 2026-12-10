@@ -16,7 +16,7 @@ export default function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-navy">
         Skip to content
       </a>
-      <div className="wrap glass rounded-[28px] lg:rounded-full">
+      <div className="wrap panel-navy rounded-[28px] lg:rounded-full">
         <div className="flex items-center justify-between gap-4 py-2.5 pl-3 pr-2.5">
           <Link href="/" className="flex items-center gap-3 text-white no-underline" aria-label="Ancedhub Digital home">
             <BrandMark />
@@ -40,7 +40,7 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/book" className="btn btn-navy hidden !min-h-[42px] !px-5 text-[14.5px] sm:inline-flex">Book a free review</Link>
+            <Link href="/book" className="btn btn-navy hidden !min-h-[42px] !px-5 text-[14.5px] sm:inline-flex">Book a free call</Link>
             <button
               type="button"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.16)] lg:hidden"
@@ -63,7 +63,7 @@ export default function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/book" className="btn btn-navy mt-2">Book a free review</Link>
+            <Link href="/book" className="btn btn-navy mt-2">Book a free 30-minute call</Link>
           </nav>
         )}
       </div>

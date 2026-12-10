@@ -22,13 +22,13 @@ export default async function EditPost({ params, searchParams }: { params: Promi
       <Link href="/admin/content?type=posts" className="text-sm font-bold text-navy">Back to articles</Link>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[26px] font-extrabold text-navy">{isNew ? "New article" : "Edit article"}</h1>
-        {!isNew && p.status === "published" && <Link href={`/insights/${p.slug}`} target="_blank" className="link text-sm">View on the website</Link>}
+        {!isNew && p.status === "published" && <Link href={`/blog/${p.slug}`} target="_blank" className="link text-sm">View on the website</Link>}
       </div>
       <ActionForm action={savePost} initialMessage={saved ? "Saved." : undefined} className="mt-5 flex flex-wrap items-start gap-5">
         <input type="hidden" name="id" value={p.id} />
         <div className="card min-w-0 flex-[3_1_560px] p-5.5">
           <label className="field-label">Title<input name="title" defaultValue={p.title} required className="field !text-lg !font-bold" /></label>
-          <label className="field-label mt-4">Summary<span className="font-normal text-subtle">Shown on the Insights page and in search results. One or two sentences.</span>
+          <label className="field-label mt-4">Summary<span className="font-normal text-subtle">Shown on the Blog page and in search results. One or two sentences.</span>
             <textarea name="excerpt" rows={2} defaultValue={p.excerpt} className="field" maxLength={400} />
           </label>
           <div className="mt-4"><MarkdownEditor name="body" defaultValue={p.body} /></div>

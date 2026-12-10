@@ -20,12 +20,12 @@ export const SERVICES = [
   {
     name: "Business process automation",
     description: "Systems that answer enquiries, book appointments, send reminders, chase documents, follow up and report on their own, connected to the tools a business already uses.",
-    path: "/solutions#automations",
+    path: "/services#automation",
   },
   {
     name: "WhatsApp and front desk automation",
     description: "Every WhatsApp message, call, walk-in and email logged in one place with an owner and a deadline, with bookings into real free slots and reminders sent automatically.",
-    path: "/solutions#automations",
+    path: "/services#automation",
   },
   {
     name: "Website development",
@@ -35,12 +35,12 @@ export const SERVICES = [
   {
     name: "Software setup and team training",
     description: "Helpdesks and business software configured around how a business works, existing records moved across, and each team member trained for their role.",
-    path: "/solutions#systems",
+    path: "/services#software",
   },
   {
     name: "Digital transformation",
     description: "Replacing manual, paper and spreadsheet processes with automation and software one process at a time, starting where the business loses the most time or money.",
-    path: "/solutions",
+    path: "/services",
   },
 ];
 

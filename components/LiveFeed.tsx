@@ -1,19 +1,19 @@
 const ON = "bg-[#123A2A] text-[#7FE0B0]";
 const FEED = [
   { time: "11:02pm", title: "New WhatsApp enquiry", detail: "Asks for prices and a Saturday slot.", chip: "Received", cls: "bg-white/10 text-mist" },
-  { time: "11:02pm", title: "Answered instantly", detail: "Approved prices sent in seconds.", chip: "Replied", cls: ON },
+  { time: "11:02pm", title: "Answered instantly", detail: "Your approved price list sent in seconds.", chip: "Replied", cls: ON },
   { time: "11:05pm", title: "Booked into a free slot", detail: "Saturday 10:30am, confirmed on WhatsApp.", chip: "Booked", cls: ON },
-  { time: "Fri 6pm", title: "Reminder sent", detail: "Confirm, reschedule or cancel in one tap.", chip: "Scheduled", cls: "bg-[#3A2F0A] text-gold" },
-  { time: "8:00am", title: "Owner report", detail: "Overnight: 7 enquiries, 4 booked, 0 missed.", chip: "Sent", cls: ON },
+  { time: "Fri 6pm", title: "Reminder sent", detail: "The customer can confirm, reschedule or cancel in one tap.", chip: "Scheduled", cls: "bg-[#3A2F0A] text-gold" },
+  { time: "8:00am", title: "Morning summary for you", detail: "Overnight: 7 enquiries, 4 booked, none missed.", chip: "Sent", cls: ON },
 ];
 
 export default function LiveFeed() {
   return (
-    <div className="glass-dark relative min-w-0 flex-[1_1_420px] rounded-[24px] p-5 sm:p-7" aria-label="Example of a front desk running on its own">
+    <div className="glass-dark relative min-w-0 flex-[1_1_420px] rounded-[24px] p-5 sm:p-7" aria-label="Example of what happens overnight when a customer messages a business we have automated">
       <div className="mb-5 flex items-center justify-between">
-        <span className="text-[15px] font-bold text-white">Live front desk</span>
+        <span className="text-[15px] font-bold text-white">Example: your front desk overnight</span>
         <span className="flex items-center gap-2 text-[13px] font-semibold text-[#7FE0B0]">
-          <span className="pulse h-2 w-2 rounded-full bg-[#3DD68C]" aria-hidden="true" />Running
+          <span className="pulse h-2 w-2 rounded-full bg-[#3DD68C]" aria-hidden="true" />Running on its own
         </span>
       </div>
       <ul>
