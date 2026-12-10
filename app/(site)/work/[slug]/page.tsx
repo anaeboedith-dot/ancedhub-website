@@ -7,6 +7,7 @@ import { getCaseStudy } from "@/lib/data";
 import { ORG_ID, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { renderMarkdown } from "@/lib/markdown";
+import BrowserPreview from "@/components/BrowserPreview";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         about: c.business_type,
         genre: c.kind,
         url: `${SITE.url}/work/${c.slug}`,
-        ...(c.image_url ? { image: c.image_url } : {}),
+        ...(c.image_url ? { image: c.image_url.startsWith("/") ? `${SITE.url}${c.image_url}` : c.image_url } : {}),
         creator: { "@id": ORG_ID },
         publisher: { "@id": ORG_ID },
       }} />
@@ -50,7 +51,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
       <article className="px-[5%] py-16">
         <div className="mx-auto max-w-[760px]">
-          {c.image_url && <img src={c.image_url} alt={`${c.name} project screenshot`} className="mb-10 w-full rounded-[22px] shadow-[0_0_0_1px_rgba(4,32,77,0.08),0_30px_60px_-40px_rgba(4,32,77,0.5)]" />}
+          {c.image_url && (c.kind === "Website" ? (
+            <div className="group mb-10 overflow-hidden rounded-[22px] shadow-[0_0_0_1px_rgba(4,32,77,0.08),0_30px_60px_-40px_rgba(4,32,77,0.5)]" tabIndex={0} aria-label={`Preview of the ${c.name} website. Hover or focus to scroll through the page.`}>
+              <BrowserPreview src={c.image_url} url={c.link_url} alt={`Preview of the ${c.name} website`} height={440} />
+            </div>
+          ) : (
+            <img src={c.image_url} alt={`${c.name} project screenshot`} className="mb-10 w-full rounded-[22px] shadow-[0_0_0_1px_rgba(4,32,77,0.08),0_30px_60px_-40px_rgba(4,32,77,0.5)]" />
+          ))}
           <div className="prose-site" dangerouslySetInnerHTML={{ __html: renderMarkdown(c.body) }} />
           {c.link_url && (
             <a href={c.link_url} target="_blank" rel="noopener noreferrer" className="btn btn-navy mt-10">Visit the live website (opens in a new tab)</a>

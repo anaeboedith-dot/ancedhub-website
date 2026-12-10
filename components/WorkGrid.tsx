@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { CaseStudy } from "@/lib/data";
+import BrowserPreview from "@/components/BrowserPreview";
 
 const KINDS = ["All", "Automation", "Helpdesk", "Website", "Online store", "Software"];
 
@@ -32,7 +33,9 @@ export default function WorkGrid({ items }: { items: CaseStudy[] }) {
       <div className="mt-9 grid gap-5.5 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((c) => (
           <Link key={c.id} href={`/work/${c.slug}`} className="card group flex flex-col overflow-hidden no-underline">
-            {c.image_url ? (
+            {c.image_url && c.kind === "Website" ? (
+              <BrowserPreview src={c.image_url} url={c.link_url} alt={`Preview of the ${c.name} website`} height={190} />
+            ) : c.image_url ? (
               <img src={c.image_url} alt={`${c.name} project screenshot`} className="h-[200px] w-full object-cover object-top" loading="lazy" />
             ) : (
               <div className="flex h-[200px] items-center justify-center bg-[radial-gradient(120%_120%_at_80%_0%,#1B4A8F_0%,#0B2C5E_45%,#04204D_100%)]" aria-hidden="true">

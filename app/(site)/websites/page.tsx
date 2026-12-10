@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import BrowserPreview, { ExternalIcon } from "@/components/BrowserPreview";
 import { getCaseStudies } from "@/lib/data";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 
@@ -95,20 +96,32 @@ export default async function Websites() {
       {sites.length > 0 && (
         <section className="section !pt-0">
           <div className="wrap">
-            <SectionHead eyebrow="Websites we have built" title="Visit them and see for yourself." />
-            <div className="mt-11 grid gap-5.5 md:grid-cols-2 lg:grid-cols-3">
-              {sites.map((s) => (
-                <div key={s.id} className="card p-5">
-                  {s.image_url ? (
-                    <img src={s.image_url} alt={`${s.name} website`} className="h-[210px] w-full rounded-2xl object-cover object-top shadow-[0_0_0_1px_rgba(4,32,77,0.08)]" loading="lazy" />
-                  ) : (
-                    <div className="flex h-[210px] items-center justify-center rounded-2xl bg-tint text-2xl font-extrabold text-head shadow-[0_0_0_1px_rgba(4,32,77,0.08)_inset]" aria-hidden="true">{s.name}</div>
-                  )}
-                  <h3 className="mt-4.5 text-[19px] font-bold">{s.name}</h3>
-                  <p className="mt-1.5 text-[14.5px] leading-normal text-muted">{s.summary}</p>
-                  {s.link_url && <a href={s.link_url} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block">Visit the website (opens in a new tab)</a>}
-                </div>
-              ))}
+            <SectionHead eyebrow="Websites we have built" title="Visit them and see for yourself."
+              lead="Each preview shows the real, live website. Point at a preview to scroll through the page, or open the site in a new tab to try it yourself." />
+            <div className="mt-11 grid gap-6 md:grid-cols-2">
+              {sites.map((s) => {
+                const external = !!s.link_url;
+                return (
+                  <a key={s.id} href={s.link_url ?? `/work/${s.slug}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="card group flex flex-col overflow-hidden !p-0 no-underline">
+                    {s.image_url ? (
+                      <BrowserPreview src={s.image_url} url={s.link_url} alt={`Preview of the ${s.name} website`} height={300} />
+                    ) : (
+                      <div className="bp-stage flex h-[322px] items-center justify-center !p-0" aria-hidden="true">
+                        <span className="text-[30px] font-extrabold tracking-tight text-gold">{s.name}</span>
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col p-7">
+                      {s.business_type && <span className="text-[13.5px] font-bold text-gold-ink">{s.business_type}</span>}
+                      <h3 className="mt-1.5 text-[22px] font-bold tracking-[-0.015em]">{s.name}</h3>
+                      <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{s.summary}</p>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">
+                        {external ? <>Visit the live website <ExternalIcon /><span className="sr-only">(opens in a new tab)</span></> : "See the project"}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
