@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Photo from "@/components/Photo";
+import type { PhotoId } from "@/lib/photos";
 
 export function BrandMark({ size = 40 }: { size?: number }) {
   const w = Math.round(size * 0.62);
@@ -24,17 +26,34 @@ export const BOOK = {
   note: "Pick a time that suits you. On the video call we look at how your business runs and show you the first task worth automating. It is free, with no obligation.",
 };
 
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: string; lead?: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, lead, children, photo }: {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  children?: React.ReactNode;
+  /** Optional scene photo shown beside the text on wide screens and below it on phones. */
+  photo?: { id: PhotoId; position?: string };
+}) {
+  const text = (
+    <div className={`relative min-w-0 ${photo ? "flex-[1_1_520px]" : ""}`}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 className="h1-page mt-5 max-w-[920px]">{title}</h1>
+      {lead && <p className="lead mt-5 max-w-[740px]">{lead}</p>}
+      {children}
+    </div>
+  );
   return (
     <section className="px-[5%] pt-10">
       <div className="wrap panel-gold slab lift-in px-[clamp(24px,5vw,68px)] pb-[clamp(40px,5vw,60px)] pt-[clamp(40px,5vw,56px)]">
         <span className="ring-accent -right-24 -top-40 h-[380px] w-[380px]" aria-hidden="true" />
-        <div className="relative">
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="h1-page mt-5 max-w-[920px]">{title}</h1>
-          {lead && <p className="lead mt-5 max-w-[740px]">{lead}</p>}
-          {children}
-        </div>
+        {photo ? (
+          <div className="flex flex-wrap items-center gap-12">
+            {text}
+            <div className="photo-frame relative aspect-[4/3] min-w-0 flex-[1_1_360px] lg:max-w-[480px]">
+              <Photo id={photo.id} priority position={photo.position} sizes="(min-width: 1024px) 480px, 90vw" />
+            </div>
+          </div>
+        ) : text}
       </div>
     </section>
   );

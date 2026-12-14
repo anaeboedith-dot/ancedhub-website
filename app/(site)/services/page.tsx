@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import Photo from "@/components/Photo";
 import { BOOK, CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { AUTOS, SECTORS, SYSTEMS } from "@/lib/offer";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
@@ -49,6 +50,7 @@ export default function Services() {
         eyebrow="Services"
         title="Automation and software that take repetitive work off your team."
         lead="Every business has tasks that happen the same way every day, like replying to enquiries, confirming bookings and chasing payments. We set up systems that handle those tasks for you, using the tools you already have wherever we can."
+        photo={{ id: "recruiter", position: "60% 40%" }}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={BOOK.href} className="btn btn-navy">{BOOK.label}</Link>
@@ -82,13 +84,15 @@ export default function Services() {
       </section>
 
       <section id="software" className="section scroll-mt-28 !pt-0">
-        <div className="wrap flex flex-wrap gap-12">
-          <div className="min-w-0 flex-[1_1_380px]">
-            <SectionHead
-              eyebrow="Software setup and training"
-              title="Software your team will actually use."
-              lead="New software often fails because it was never set up around how the business works, or nobody showed the team how to use it. We set it up properly, move your existing records across and train your team until they are confident. It happens in three steps:"
-            />
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Software setup and training"
+            title="Software your team will actually use."
+            lead="New software often fails because it was never set up around how the business works, or nobody showed the team how to use it. We set it up properly, move your existing records across and train your team until they are confident. It happens in three steps:"
+          />
+          <div className="mt-12 flex flex-wrap gap-5">
+          <div className="photo-frame min-h-[300px] min-w-0 flex-[1_1_340px]">
+            <Photo id="process" position="50% 30%" sizes="(min-width: 1024px) 460px, 90vw" />
           </div>
           <ol className="flex min-w-0 flex-[1_1_560px] flex-col gap-3.5">
             {SYSTEMS.map((s, i) => (
@@ -98,6 +102,7 @@ export default function Services() {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </section>
 

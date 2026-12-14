@@ -1,6 +1,8 @@
 import Link from "next/link";
 import LiveFeed from "@/components/LiveFeed";
 import NextSlot from "@/components/NextSlot";
+import Photo from "@/components/Photo";
+import type { PhotoId } from "@/lib/photos";
 import { buildDays } from "@/lib/availability";
 import type { Metadata } from "next";
 import { BOOK, CtaBand } from "@/components/ui";
@@ -25,19 +27,11 @@ const PAINS = [
   { t: "You only hear about problems when someone complains", d: "Without a daily summary, you cannot see what came in, what was handled and what is still waiting." },
 ];
 
-const PILLARS = [
-  { t: "Business automation", d: "We connect the tools you already use, such as WhatsApp, email and Google Sheets, so enquiries are answered, appointments are booked, reminders go out and payments are chased without anyone doing it by hand.", cta: "See what we can automate", href: "/services#automation" },
-  { t: "Website development", d: "We build fast, professional websites with online booking and one inbox for every enquiry, plus a private dashboard where you update your own content and see every new lead.", cta: "See what a website includes", href: "/websites" },
-  { t: "Software setup and training", d: "We help you choose the right software, set it up around how your business works, move your records across and train each person until they are confident using it.", cta: "See how we set up software", href: "/services#software" },
+const PILLARS: { t: string; d: string; cta: string; href: string; photo: PhotoId; pos: string }[] = [
+  { t: "Business automation", d: "We connect the tools you already use, such as WhatsApp, email and Google Sheets, so enquiries are answered, appointments are booked, reminders go out and payments are chased without anyone doing it by hand.", cta: "See what we can automate", href: "/services#automation", photo: "dental", pos: "40% 35%" },
+  { t: "Website development", d: "We build fast, professional websites with online booking and one inbox for every enquiry, plus a private dashboard where you update your own content and see every new lead.", cta: "See what a website includes", href: "/websites", photo: "boutique", pos: "62% 50%" },
+  { t: "Software setup and training", d: "We help you choose the right software, set it up around how your business works, move your records across and train each person until they are confident using it.", cta: "See how we set up software", href: "/services#software", photo: "training", pos: "55% 45%" },
 ];
-
-
-const ICON = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-const PILLAR_ICON: Record<string, React.ReactNode> = {
-  "Business automation": <svg {...ICON}><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" /></svg>,
-  "Website development": <svg {...ICON}><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" /></svg>,
-  "Software setup and training": <svg {...ICON}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>,
-};
 
 export default async function Home() {
   const [{ stats, availability }, testimonials, taken] = await Promise.all([
@@ -64,7 +58,18 @@ export default async function Home() {
             <p className="btn-note">{BOOK.note}</p>
             <NextSlot iso={nextSlot} />
           </div>
-          <LiveFeed />
+          <div className="relative min-w-0 flex-[1_1_380px] sm:pb-6 lg:max-w-[470px]">
+            <div className="photo-frame aspect-[4/3] lg:aspect-[4/5]">
+              <Photo id="clinic" priority position="50% 28%" sizes="(min-width: 1024px) 470px, 90vw" />
+            </div>
+            <div className="glass-dark relative mx-4 -mt-10 rounded-2xl px-5 py-4 sm:absolute sm:bottom-0 sm:-left-6 sm:mx-0 sm:mt-0 sm:w-[330px]">
+              <p className="flex items-center gap-2 text-[13px] font-semibold text-[#7FE0B0]">
+                <span className="pulse h-2 w-2 rounded-full bg-[#3DD68C]" aria-hidden="true" />Running on its own
+              </p>
+              <p className="mt-1.5 text-[15px] font-semibold leading-snug text-white">A WhatsApp enquiry at 11pm, answered and booked in three minutes.</p>
+              <a href="#in-practice" className="mt-1.5 inline-block text-[13.5px] font-semibold text-[#A9BBDA] underline decoration-gold/70 underline-offset-4 hover:text-white">See the full example below</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -103,6 +108,22 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="in-practice" aria-labelledby="in-practice-title" className="section scroll-mt-24 !pt-0">
+        <div className="wrap flex flex-wrap items-center gap-12">
+          <div className="min-w-0 flex-[1_1_440px]">
+            <p className="eyebrow">What it looks like in practice</p>
+            <h2 id="in-practice-title" className="h2 mt-4">A customer messages at 11pm. By morning, they are booked and you have a summary.</h2>
+            <p className="mt-4 text-[17px] leading-[1.7] text-muted">
+              This is the kind of system we set up. It replies with your approved prices, books the customer into a free slot, sends a reminder before the visit and gives you a short report each morning. Your team only steps in when a customer needs a person.
+            </p>
+            <div className="photo-frame mt-8 aspect-[4/3]">
+              <Photo id="frontDesk" position="50% 30%" sizes="(min-width: 1024px) 560px, 90vw" />
+            </div>
+          </div>
+          <LiveFeed />
+        </div>
+      </section>
+
       <section className="section !pt-0">
         <div className="wrap">
           <p className="eyebrow">What we do</p>
@@ -112,11 +133,15 @@ export default async function Home() {
           </p>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {PILLARS.map((p) => (
-              <Link key={p.t} href={p.href} className="card group flex flex-col gap-3.5 p-8 no-underline">
-                <span className="mark-tile h-12 w-12 text-gold" aria-hidden="true">{PILLAR_ICON[p.t]}</span>
-                <span className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-head">{p.t}</span>
-                <span className="text-[15.5px] leading-relaxed text-muted">{p.d}</span>
-                <span className="mt-auto pt-2 text-[15px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">{p.cta}</span>
+              <Link key={p.t} href={p.href} className="card group flex flex-col overflow-hidden no-underline">
+                <span className="photo-top block aspect-[16/10]">
+                  <Photo id={p.photo} position={p.pos} sizes="(min-width: 768px) 32vw, 90vw" />
+                </span>
+                <span className="flex flex-1 flex-col gap-3.5 p-8">
+                  <span className="text-[22px] font-bold tracking-[-0.015em] text-head">{p.t}</span>
+                  <span className="text-[15.5px] leading-relaxed text-muted">{p.d}</span>
+                  <span className="mt-auto pt-2 text-[15px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">{p.cta}</span>
+                </span>
               </Link>
             ))}
           </div>

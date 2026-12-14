@@ -50,7 +50,8 @@ export default async function Websites() {
         },
       }} />
       <PageHero eyebrow="Website development" title="Websites that bring in customers and are easy for you to run."
-        lead="We build fast, professional websites with online booking and a private dashboard. Every enquiry lands in one inbox, and you can update your own text and images without calling a developer.">
+        lead="We build fast, professional websites with online booking and a private dashboard. Every enquiry lands in one inbox, and you can update your own text and images without calling a developer."
+        photo={{ id: "boutiqueWide", position: "62% 45%" }}>
         <Link href="/book" className="btn btn-navy mt-8">Book a free call about your website</Link>
         <p className="btn-note">Tell us about your business and what you need the website to do. We will show you what is possible and give you a fixed price, with no obligation.</p>
       </PageHero>
