@@ -45,16 +45,17 @@ export const DEFAULT_CONTACT: Contact = {
   alerts_email: "edith@ancedhubdigital.com",
 };
 
+// Only used if the settings cannot be read. The live hours are in site_settings, and engaged times come from Google Calendar.
 export const DEFAULT_AVAILABILITY: Availability = {
   timezone: "Asia/Qatar",
   day_start: "08:00",
-  day_end: "23:00",
+  day_end: "22:00",
   slot_minutes: 30,
   blocks: [
     { day: 0, from: "08:00", to: "17:30" },
     { day: 1, from: "10:00", to: "17:30" },
     { day: 3, from: "17:00", to: "19:00" },
-    { day: 5, from: "18:00", to: "20:00" },
+    { day: 5, from: "18:00", to: "21:00" },
   ],
 };
 

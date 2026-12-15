@@ -36,6 +36,12 @@ The first owner account is created at `/admin/setup` using the approved owner em
 
 New leads and bookings can be sent to a webhook (for example a Zapier catch hook) for email alerts, auto-replies and calendar invites. Set the URL in the database table `private.app_config` under the key `notify_webhook_url`.
 
+## Booking standard
+
+The same rules apply to the website, the WhatsApp intake bot and the Google booking link: 30-minute calls, 8am to 10pm Doha time, a 10-minute gap, 4 hours' notice and up to 14 days ahead.
+
+The `edith@ancedhubdigital.com` Google Calendar is the single source of truth for busy times. When someone opens the site (at most every 5 minutes) and once an hour, the database sends a `calendar_sync` event to n8n. n8n reads free/busy times and returns start and end times only, through `sync_calendar_busy`. See `supabase/migrations/004_calendar_sync.sql`.
+
 ## Local development
 
 ```bash

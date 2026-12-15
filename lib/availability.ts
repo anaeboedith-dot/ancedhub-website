@@ -26,8 +26,11 @@ function label12(totalMin: number): string {
   return `${h12}:${String(m).padStart(2, "0")}${suffix}`;
 }
 
-/** Bookable days and times, in the business time zone, minus slots already taken. */
-export function buildDays(cfg: Availability, taken: string[], days = 14, now = new Date(), leadHours = 2): Day[] {
+/**
+ * Bookable days and times, in the business time zone, minus slots already taken.
+ * "Taken" comes from the database and includes every event on the Workspace calendar, plus a 10-minute gap.
+ */
+export function buildDays(cfg: Availability, taken: string[], days = 14, now = new Date(), leadHours = 4): Day[] {
   const takenSet = new Set(taken.map((t) => new Date(t).toISOString()));
   const step = cfg.slot_minutes || 30;
   const start = toMin(cfg.day_start);

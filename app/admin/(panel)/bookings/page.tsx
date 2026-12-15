@@ -68,7 +68,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
 
         <aside className="card min-w-0 flex-[1_1_300px] p-5.5">
           <h2 className="font-extrabold text-navy">Availability rules</h2>
-          <p className="mt-1.5 text-[13.5px] text-subtle">30-minute calls, {t12(availability.day_start)} to {t12(availability.day_end)} Qatar time, except:</p>
+          <p className="mt-1.5 text-[13.5px] text-subtle">30-minute calls, {t12(availability.day_start)} to {t12(availability.day_end)} Qatar time, up to 14 days ahead, with 4 hours&apos; notice and a 10-minute gap. Anything on the edith@ancedhubdigital.com calendar is blocked automatically.</p>
           <ul className="mt-2">
             {availability.blocks.map((bl) => (
               <li key={`${bl.day}${bl.from}`} className="flex justify-between border-t border-[#EEF1F6] py-2.5 text-sm"><span className="font-semibold">{DAYS[bl.day]}</span><span className="text-muted">{t12(bl.from)} to {t12(bl.to)}</span></li>

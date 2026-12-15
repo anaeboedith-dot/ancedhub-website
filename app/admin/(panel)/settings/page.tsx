@@ -47,13 +47,13 @@ export default async function Settings() {
 
         <section id="availability" className="card scroll-mt-6 p-5.5">
           <h2 className="font-extrabold text-navy">Review call hours (Qatar time)</h2>
-          <p className="mt-1 text-sm text-muted">Visitors can book any 30-minute slot inside these hours, except the blocks below. Leave a day blank if you are free all day.</p>
+          <p className="mt-1 text-sm text-muted">Visitors can book any 30-minute slot inside these hours. Busy times on the edith@ancedhubdigital.com calendar are blocked automatically, so add your engaged hours there. The WhatsApp bot and the Google booking link follow the same calendar.</p>
           <ActionForm action={saveAvailability} className="mt-4">
             <div className="grid grid-cols-2 gap-3">
               <label className="field-label">First call from<input name="day_start" type="time" step={1800} defaultValue={availability.day_start} className="field" /></label>
               <label className="field-label">Last call ends by<input name="day_end" type="time" step={1800} defaultValue={availability.day_end} className="field" /></label>
             </div>
-            <p className="mt-4 text-sm font-bold text-navy">Unavailable each week</p>
+            <p className="mt-4 text-sm font-bold text-navy">Extra website-only blocks (usually left blank)</p>
             <div className="mt-2 grid gap-2">
               {DAYS.map((d, i) => (
                 <div key={d} className="grid grid-cols-[100px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 text-sm">
