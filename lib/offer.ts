@@ -14,13 +14,3 @@ export const SYSTEMS = [
   { t: "Training for your team", d: "Hands-on sessions for each role, so everyone knows exactly what to do in the new system from the first day." },
 ];
 
-export const SECTORS = [
-  { t: "Clinics", d: "Patients who miss appointments are contacted and rebooked, and unfinished treatment plans are followed up." },
-  { t: "Spas and salons", d: "Clients book online, get a reminder before each visit and are invited back when it is time to rebook." },
-  { t: "Gyms", d: "Class bookings, membership renewals and member questions are handled on time, without extra staff." },
-  { t: "Retail and online stores", d: "Order updates, customer questions and returns are managed from one place." },
-  { t: "Logistics", d: "Shipping documents are checked and customers get delivery updates without anyone chasing." },
-  { t: "Recruitment agencies", d: "Candidate documents are collected, checked and tracked until every file is ready." },
-  { t: "Facility management", d: "Job requests, staff schedules and client updates are run from one shared desk." },
-  { t: "Professional services", d: "New clients are welcomed, set up and followed up without manual reminders." },
-];

@@ -3,7 +3,8 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Photo from "@/components/Photo";
 import { BOOK, CtaBand, PageHero, SectionHead } from "@/components/ui";
-import { AUTOS, SECTORS, SYSTEMS } from "@/lib/offer";
+import { AUTOS, SYSTEMS } from "@/lib/offer";
+import { INDUSTRY_PAGES, INDUSTRY_SUMMARY, SERVICE_PAGES } from "@/lib/landing";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -106,19 +107,40 @@ export default function Services() {
         </div>
       </section>
 
+      <section id="all-services" className="section scroll-mt-28 !pt-0">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Every service in detail"
+            title="Choose a service to see what is included."
+            lead="Each page explains what we set up, what changes for your business and the questions owners ask us most."
+          />
+          <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[...SERVICE_PAGES.map((x) => ({ href: `/services/${x.slug}`, t: x.name, d: x.description })),
+              { href: "/websites", t: "Website development", d: "Fast, professional business websites with online booking, one inbox for every enquiry and a private dashboard to update your own content." }]
+              .map((x) => (
+              <Link key={x.href} href={x.href} className="card group flex flex-col p-6 no-underline">
+                <span className="block text-lg font-bold text-head">{x.t}</span>
+                <span className="mt-2 block text-[14.5px] leading-normal text-muted">{x.d}</span>
+                <span className="mt-auto pt-4 text-[14px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">Read about {x.t.startsWith("WhatsApp") || x.t.startsWith("AI") ? x.t : x.t.charAt(0).toLowerCase() + x.t.slice(1)}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section !pt-0">
         <div className="wrap">
           <SectionHead
             eyebrow="Industries we work with"
             title="What this looks like in your type of business."
-            lead="The tools change from one industry to another, but the goal stays the same: less manual work for your team and a smoother experience for your customers. Choose your industry to see our working demos."
+            lead="The tools change from one industry to another, but the goal stays the same: less manual work for your team and a smoother experience for your customers. Choose your industry to see what we automate and an example of it running."
           />
-          <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SECTORS.map((x) => (
-              <Link key={x.t} href="/demos" className="card group flex flex-col p-6 no-underline">
-                <span className="block text-lg font-bold text-head">{x.t}</span>
-                <span className="mt-2 block text-[14.5px] leading-normal text-muted">{x.d}</span>
-                <span className="mt-auto pt-4 text-[14px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">See the demos</span>
+          <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRY_PAGES.map((x) => (
+              <Link key={x.slug} href={`/industries/${x.slug}`} className="card group flex flex-col p-6 no-underline">
+                <span className="block text-lg font-bold text-head">{x.name}</span>
+                <span className="mt-2 block text-[14.5px] leading-normal text-muted">{INDUSTRY_SUMMARY[x.slug]}</span>
+                <span className="mt-auto pt-4 text-[14px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">See automation for {x.who}</span>
               </Link>
             ))}
           </div>

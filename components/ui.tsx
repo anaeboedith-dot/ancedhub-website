@@ -26,8 +26,10 @@ export const BOOK = {
   note: "Pick a time that suits you. On the video call we look at how your business runs and show you the first task worth automating. It is free, with no obligation.",
 };
 
-export function PageHero({ eyebrow, title, lead, children, photo }: {
+export function PageHero({ eyebrow, title, lead, children, photo, crumb }: {
   eyebrow: string;
+  /** Optional parent page shown as a back link above the eyebrow, e.g. Services. */
+  crumb?: { label: string; href: string };
   title: string;
   lead?: string;
   children?: React.ReactNode;
@@ -36,6 +38,13 @@ export function PageHero({ eyebrow, title, lead, children, photo }: {
 }) {
   const text = (
     <div className={`relative min-w-0 ${photo ? "flex-[1_1_520px]" : ""}`}>
+      {crumb && (
+        <nav aria-label="Breadcrumb" className="mb-4 text-[14px]">
+          <Link href={crumb.href} className="font-semibold text-muted underline decoration-gold/70 underline-offset-4 hover:text-head">{crumb.label}</Link>
+          <span className="px-2 text-subtle" aria-hidden="true">/</span>
+          <span className="text-subtle" aria-current="page">{eyebrow}</span>
+        </nav>
+      )}
       <p className="eyebrow">{eyebrow}</p>
       <h1 className="h1-page mt-5 max-w-[920px]">{title}</h1>
       {lead && <p className="lead mt-5 max-w-[740px]">{lead}</p>}

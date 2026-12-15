@@ -1,5 +1,6 @@
 import { getCaseStudies, getPosts, getSettings } from "@/lib/data";
-import { AUTOS, SECTORS, SYSTEMS } from "@/lib/offer";
+import { AUTOS, SYSTEMS } from "@/lib/offer";
+import { INDUSTRY_PAGES, INDUSTRY_SUMMARY } from "@/lib/landing";
 import { SERVICES } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -31,7 +32,7 @@ export async function GET() {
     ...SYSTEMS.map((s) => `- ${s.t}: ${s.d}`),
     "",
     "## Industries",
-    ...SECTORS.map((x) => `- ${x.t}: ${x.d}`),
+    ...INDUSTRY_PAGES.map((x) => `- ${x.name}: ${INDUSTRY_SUMMARY[x.slug]} (${u(`/industries/${x.slug}`)})`),
     "",
     "## How a project starts",
     "- A free 30-minute video call. The business leaves with a clear picture of where its team's time goes, the first task worth automating and why, the result to expect, and a fixed price if it wants to go ahead, with no obligation.",
@@ -58,6 +59,7 @@ export async function GET() {
     "## Key pages",
     `- Home: ${u("/")}`,
     `- Services: ${u("/services")}`,
+    `- Industries: ${u("/industries")}`,
     `- Websites: ${u("/websites")}`,
     `- Our work: ${u("/work")}`,
     `- Blog: ${u("/blog")}`,

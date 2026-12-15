@@ -28,9 +28,9 @@ const PAINS = [
 ];
 
 const PILLARS: { t: string; d: string; cta: string; href: string; photo: PhotoId; pos: string }[] = [
-  { t: "Business automation", d: "We connect the tools you already use, such as WhatsApp, email and Google Sheets, so enquiries are answered, appointments are booked, reminders go out and payments are chased without anyone doing it by hand.", cta: "See what we can automate", href: "/services#automation", photo: "dental", pos: "40% 35%" },
+  { t: "Business automation", d: "We connect the tools you already use, such as WhatsApp, email and Google Sheets, so enquiries are answered, appointments are booked, reminders go out and payments are chased without anyone doing it by hand.", cta: "See what we can automate", href: "/services/business-process-automation", photo: "dental", pos: "40% 35%" },
   { t: "Website development", d: "We build fast, professional websites with online booking and one inbox for every enquiry, plus a private dashboard where you update your own content and see every new lead.", cta: "See what a website includes", href: "/websites", photo: "boutique", pos: "62% 50%" },
-  { t: "Software setup and training", d: "We help you choose the right software, set it up around how your business works, move your records across and train each person until they are confident using it.", cta: "See how we set up software", href: "/services#software", photo: "training", pos: "55% 45%" },
+  { t: "Software setup and training", d: "We help you choose the right software, set it up around how your business works, move your records across and train each person until they are confident using it.", cta: "See how we set up software", href: "/services/software-setup-and-training", photo: "training", pos: "55% 45%" },
 ];
 
 export default async function Home() {

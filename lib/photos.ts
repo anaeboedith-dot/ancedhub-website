@@ -22,6 +22,14 @@ export const PHOTOS = {
     file: "boutique-owner-wide", widths: [720, 1200], w: 1200, h: 900,
     alt: "A boutique owner checking her online store on a laptop beside her clothing rails",
   },
+  dentalWide: {
+    file: "dental-booking-wide", widths: [720, 1200], w: 1200, h: 900,
+    alt: "A patient confirming her dental appointment on her phone at the clinic reception desk",
+  },
+  trainingWide: {
+    file: "team-training-wide", widths: [720, 1200], w: 1200, h: 900,
+    alt: "A team in a meeting room learning a new system while the trainer points to a chart",
+  },
   training: {
     file: "team-training", widths: [480, 800], w: 800, h: 500,
     alt: "A team in a meeting room learning a new system while the trainer points to a chart",

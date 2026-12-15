@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import JsonLd from "@/components/JsonLd";
-import { SITE } from "@/lib/site";
+import { SITE, VERIFY } from "@/lib/site";
 import { FOUNDER, ORG_ID, SERVICES, WEBSITE_ID, serviceLd } from "@/lib/seo";
 import "./globals.css";
 
@@ -34,6 +34,10 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE.name, locale: "en_GB", url: "/" },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  verification: {
+    ...(VERIFY.google ? { google: VERIFY.google } : {}),
+    ...(VERIFY.bing ? { other: { "msvalidate.01": VERIFY.bing } } : {}),
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#04204D", width: "device-width", initialScale: 1 };

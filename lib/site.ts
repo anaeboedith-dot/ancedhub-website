@@ -11,9 +11,19 @@ export const SITE = {
   phoneHref: "tel:+97430240553",
 };
 
+/**
+ * Search engine verification codes. Paste the code from Google Search Console (HTML tag method)
+ * and Bing Webmaster Tools (meta tag method) here; empty values add no tag.
+ */
+export const VERIFY = { google: "", bing: "" };
+
+/** IndexNow key. The same value is served at /{key}.txt so Bing and others accept our URL submissions. */
+export const INDEXNOW_KEY = "9d3e9a8df03a7337f7cecd3079b98eed";
+
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Industries", href: "/industries" },
   { label: "Websites", href: "/websites" },
   { label: "Live demos", href: "/demos" },
   { label: "Our work", href: "/work" },

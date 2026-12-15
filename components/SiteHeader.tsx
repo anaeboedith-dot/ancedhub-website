@@ -16,14 +16,14 @@ export default function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-navy">
         Skip to content
       </a>
-      <div className="wrap panel-navy rounded-[28px] lg:rounded-full">
+      <div className="wrap panel-navy rounded-[28px] xl:rounded-full">
         <div className="flex items-center justify-between gap-4 py-2.5 pl-3 pr-2.5">
           <Link href="/" className="flex items-center gap-3 text-white no-underline" aria-label="Ancedhub Digital home">
             <BrandMark />
             <span className="text-[17px] font-extrabold tracking-[-0.01em]">Ancedhub Digital</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 text-[14.5px] font-semibold lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 text-[14.5px] font-semibold whitespace-nowrap xl:flex">
             {NAV.map((item) => {
               const active = item.href === "/" ? path === "/" : path === item.href || path.startsWith(item.href + "/");
               return (
@@ -40,10 +40,10 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/book" className="btn btn-navy hidden !min-h-[42px] !px-5 text-[14.5px] sm:inline-flex">Book a free call</Link>
+            <Link href="/book" className="btn btn-navy hidden !min-h-[42px] !px-5 text-[14.5px] whitespace-nowrap sm:inline-flex">Book a free call</Link>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.16)] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.16)] xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -57,7 +57,7 @@ export default function SiteHeader() {
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="flex flex-col gap-1 border-t border-white/10 px-3 pb-4 pt-3 lg:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="flex flex-col gap-1 border-t border-white/10 px-3 pb-4 pt-3 xl:hidden">
             {NAV.map((item) => (
               <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-base font-semibold text-white no-underline hover:bg-white/[0.08]">
                 {item.label}
