@@ -9,8 +9,11 @@ export const WEBSITE_ID = `${SITE.url}/#website`;
 export const FOUNDER = {
   "@type": "Person",
   "@id": "https://anaeboedith.com/#person",
-  name: "Edith Anaebo",
-  alternateName: "Anaebo Edith Chinonye",
+  name: "Edith Chinonye Anaebo",
+  givenName: "Edith",
+  additionalName: "Chinonye",
+  familyName: "Anaebo",
+  alternateName: ["Edith Anaebo", "Anaebo Edith Chinonye", "Anaebo Edith"],
   jobTitle: "Business Automation Consultant",
   url: "https://anaeboedith.com",
   sameAs: ["https://anaeboedith.com", "https://www.linkedin.com/in/edith-anaebo"],

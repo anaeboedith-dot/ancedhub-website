@@ -52,7 +52,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
         <div className="mt-7 flex items-center gap-3 border-b border-line pb-7">
           <img src="/edith-anaebo-avatar.jpg" alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover shadow-[0_0_0_2px_#fff,0_8px_18px_-10px_rgba(4,32,77,0.6)]" />
           <div>
-            <p className="text-[15px] font-bold text-head">Edith Anaebo</p>
+            <p className="text-[15px] font-bold text-head">Edith Chinonye Anaebo</p>
             <p className="mt-0.5 text-[13.5px] text-subtle">
               Business Automation Consultant
               {p.published_at && <> · {new Date(p.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</>}

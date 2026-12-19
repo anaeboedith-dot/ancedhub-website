@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | Business Process Automation and Websites`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
-  authors: [{ name: "Edith Anaebo", url: "https://anaeboedith.com" }],
-  creator: "Edith Anaebo",
+  authors: [{ name: "Edith Chinonye Anaebo", url: "https://anaeboedith.com" }],
+  creator: "Edith Chinonye Anaebo",
   publisher: SITE.name,
   keywords: [
     "business process automation", "workflow automation", "digital transformation", "process optimization",

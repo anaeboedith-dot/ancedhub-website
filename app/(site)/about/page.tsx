@@ -5,7 +5,7 @@ import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { FOUNDER, ORG_ID, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Ancedhub Digital | Founder Edith Anaebo",
+  title: "About Ancedhub Digital | Founder Edith Chinonye Anaebo",
   absolute: true,
   description: "Ancedhub Digital helps growing businesses worldwide replace manual work with automation, software their teams use and websites that bring customers in.",
   path: "/about",
@@ -31,11 +31,11 @@ export default function About() {
           <div className="panel-gold slab relative aspect-[4/5] min-w-0 max-w-[400px] flex-[0_1_400px]">
             <span className="absolute inset-x-[-10%] bottom-[-30%] aspect-square rounded-full bg-[radial-gradient(closest-side,rgba(240,188,33,0.35),rgba(240,188,33,0.08)_62%,transparent)]" aria-hidden="true" />
             <span className="ring-accent ring-keep left-1/2 top-[6%] h-[72%] w-[86%] -translate-x-1/2" aria-hidden="true" />
-            <img src="/edith-anaebo.webp" alt="Edith Anaebo, founder of Ancedhub Digital" width={760} height={1000} className="portrait-fade absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain" />
+            <img src="/edith-anaebo.webp" alt="Edith Chinonye Anaebo, founder of Ancedhub Digital" width={760} height={1000} className="portrait-fade absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain" />
           </div>
           <div className="min-w-0 flex-[1_1_520px]">
             <p className="eyebrow">Meet the founder</p>
-            <h2 className="h2 mt-3">Edith Anaebo</h2>
+            <h2 className="h2 mt-3">Edith Chinonye Anaebo</h2>
             <p className="mt-1.5 text-[17px] font-semibold text-muted">Business Automation Consultant</p>
             <p className="mt-6 text-[17px] leading-[1.7] text-ink">
               My work starts with implementation, which means taking a new system and helping people feel confident using it, one clear step at a time. That is why every project ends with a team that uses the system every day, not a tool that sits unused.

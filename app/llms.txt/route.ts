@@ -20,7 +20,7 @@ export async function GET() {
     "",
     `> ${SITE.description}`,
     "",
-    `${SITE.name} is a business process automation, software and website company founded by Edith Anaebo, Business Automation Consultant (https://anaeboedith.com). It is based in ${SITE.location} and works remotely with clients worldwide. ${SITE.registration}`,
+    `${SITE.name} is a business process automation, software and website company founded by Edith Chinonye Anaebo, Business Automation Consultant (https://anaeboedith.com). It is based in ${SITE.location} and works remotely with clients worldwide. ${SITE.registration}`,
     "",
     "## Services",
     ...SERVICES.map((s) => `- ${s.name}: ${s.description} (${u(s.path)})`),
