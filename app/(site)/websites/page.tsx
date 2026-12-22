@@ -100,22 +100,36 @@ export default async function Websites() {
             <SectionHead eyebrow="Websites we have built" title="Visit them and see for yourself."
               lead="Each preview shows the real, live website. Point at a preview to scroll through the page, or open the site in a new tab to try it yourself." />
             <div className="mt-11 grid gap-6 md:grid-cols-2">
-              {sites.map((s) => {
+              {sites.map((s, i) => {
                 const external = !!s.link_url;
+                const lead = i === 0;
+                const points = lead ? (s.body?.match(/^- .+$/gm) ?? []).slice(0, 3).map((l) => l.slice(2)) : [];
                 return (
                   <a key={s.id} href={s.link_url ?? `/work/${s.slug}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="card group flex flex-col overflow-hidden !p-0 no-underline">
+                    className={`card group flex flex-col overflow-hidden !p-0 no-underline ${lead ? "md:col-span-2 lg:flex-row" : ""}`}>
                     {s.image_url ? (
-                      <BrowserPreview src={s.image_url} url={s.link_url} alt={`Preview of the ${s.name} website`} height={300} />
+                      <BrowserPreview src={s.image_url} url={s.link_url} alt={`Preview of the ${s.name} website`} height={lead ? 440 : 300} className={lead ? "lg:flex-[1.5_1_0%]" : ""} />
                     ) : (
                       <div className="bp-stage flex h-[322px] items-center justify-center !p-0" aria-hidden="true">
                         <span className="text-[30px] font-extrabold tracking-tight text-gold">{s.name}</span>
                       </div>
                     )}
-                    <div className="flex flex-1 flex-col p-7">
-                      {s.business_type && <span className="text-[13.5px] font-bold text-gold-ink">{s.business_type}</span>}
-                      <h3 className="mt-1.5 text-[22px] font-bold tracking-[-0.015em]">{s.name}</h3>
-                      <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{s.summary}</p>
+                    <div className={`flex flex-1 flex-col p-7 ${lead ? "lg:justify-center lg:p-10" : ""}`}>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {s.business_type && <span className="text-[13.5px] font-bold text-gold-ink">{s.business_type}</span>}
+                        {s.is_demo && <span className="chip bg-tint text-head">Demo build</span>}
+                      </div>
+                      <h3 className={`mt-1.5 font-bold tracking-[-0.015em] ${lead ? "text-[26px] lg:text-[30px]" : "text-[22px]"}`}>{s.name}</h3>
+                      <p className={`mt-2 leading-relaxed text-muted ${lead ? "text-[17px]" : "text-[15.5px]"}`}>{s.summary}</p>
+                      {points.length > 0 && (
+                        <ul className="mt-5 grid gap-3">
+                          {points.map((pt) => (
+                            <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-ink">
+                              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />{pt}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-bold text-head underline decoration-gold decoration-2 underline-offset-4 group-hover:decoration-navy">
                         {external ? <>Visit the live website <ExternalIcon /><span className="sr-only">(opens in a new tab)</span></> : "See the project"}
                       </span>

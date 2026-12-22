@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           ))}
           <div className="prose-site" dangerouslySetInnerHTML={{ __html: renderMarkdown(c.body) }} />
           {c.link_url && (
-            <a href={c.link_url} target="_blank" rel="noopener noreferrer" className="btn btn-navy mt-10">Visit the live website (opens in a new tab)</a>
+            <a href={c.link_url} target="_blank" rel="noopener noreferrer" className="btn btn-navy mt-10">{c.kind === "Website" ? "Visit the live website" : c.is_demo ? "Open the live demo" : "Open the live project"} (opens in a new tab)</a>
           )}
         </div>
       </article>
