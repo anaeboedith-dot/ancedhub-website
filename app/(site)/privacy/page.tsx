@@ -23,7 +23,7 @@ export default function Privacy() {
         <h2>How we use it</h2>
         <ul>
           <li>To reply to you, arrange and hold your call with us, and send the breakdown, report or information you asked for.</li>
-          <li>To answer you on WhatsApp. The first answers come from an automated assistant. You can ask for a person at any time.</li>
+          <li>To answer you on WhatsApp. The first answers come from an automated assistant. An AI service, Claude by Anthropic, helps it to understand messages and write some of its answers. It receives your message, the last few lines of the chat and where you are in it, for example your score, after email addresses, phone numbers and links are taken out. You can ask for a person at any time.</li>
           <li>To remind you on WhatsApp of a call or an unfinished Business Systems Check, only if you said yes to it. Write STOP to end reminders at any time.</li>
           <li>To send our newsletter, only if you subscribed. Every email has a way to unsubscribe.</li>
           <li>To understand which pages help visitors, so we can improve the site.</li>
