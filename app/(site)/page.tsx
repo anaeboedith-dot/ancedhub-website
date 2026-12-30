@@ -105,6 +105,15 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+          <div className="card mt-5 flex flex-wrap items-center justify-between gap-6 p-7">
+            <div className="min-w-0 flex-[1_1_440px]">
+              <h3 className="gold-rule text-[19px] font-bold leading-snug">Not sure which of these costs you the most?</h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
+                Take the free Business Systems Check. Answer six plain questions and see what is working, what to improve first and how to start. No sign-up required.
+              </p>
+            </div>
+            <a href="/check/" className="btn btn-navy">Check my business systems</a>
+          </div>
         </div>
       </section>
 
