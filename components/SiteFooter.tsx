@@ -52,6 +52,7 @@ export default function SiteFooter({ contact }: { contact: Contact }) {
             <div className="flex flex-col gap-2.5">
               <span className="font-bold text-white">Get started</span>
               <Link className={linkCls} href="/book">Book a free call</Link>
+              <a className={linkCls} href="/check/">Check my business systems</a>
               <Link className={linkCls} href="/book#cost-check">What manual work costs you</Link>
               <a className={linkCls} href={contact.whatsapp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
             </div>
