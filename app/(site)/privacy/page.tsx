@@ -16,7 +16,7 @@ export default function Privacy() {
           <li>The time you choose when you book a review.</li>
           <li>The numbers you enter in the cost check, if you ask us to email you the breakdown.</li>
           <li>Your Health Check answers, only if you send them to us: with an enquiry, to get your report by email, or in a WhatsApp chat. If you only use the page, your answers stay in your browser.</li>
-          <li>Your WhatsApp number, the name on your WhatsApp profile, your messages and any voice notes, if you write to our assistant on WhatsApp.</li>
+          <li>Your WhatsApp number, the name on your WhatsApp profile and your messages, if you write to our assistant on WhatsApp.</li>
           <li>Your email address, if you subscribe to our newsletter.</li>
           <li>Basic, privacy-friendly visit statistics with no advertising cookies.</li>
         </ul>
@@ -30,7 +30,7 @@ export default function Privacy() {
         </ul>
         <p>We do not sell your information, and we do not use it for anything you did not ask for.</p>
         <h2>Where it is stored</h2>
-        <p>Your information is stored in a secured database with access limited to our team. We use trusted service providers to host the site, store data and send email, and they process it only on our instructions. WhatsApp messages are carried by Meta. If you send a voice note, a service from OpenAI turns it into text so that we can answer. We do not keep the recording.</p>
+        <p>Your information is stored in a secured database with access limited to our team. We use trusted service providers to host the site, store data and send email, and they process it only on our instructions. WhatsApp messages are carried by Meta. Our assistant does not open voice notes.</p>
         <h2>How long we keep it</h2>
         <p>We keep enquiry and booking details for as long as we are in contact with you and for up to two years after, unless you ask us to delete them sooner.</p>
         <p>Health Check answers from a WhatsApp chat are deleted after 30 days. If you shared your answers with us for a call or an enquiry, we delete them after 6 months. What our assistant remembers of a chat is deleted 90 days after your last message.</p>
