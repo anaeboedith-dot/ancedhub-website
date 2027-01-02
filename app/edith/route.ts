@@ -20,7 +20,7 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 12p
 main{width:min(100%,820px)}
 .card{width:100%;aspect-ratio:85/55;display:grid;grid-template-columns:64.6% 35.4%;container-type:inline-size;border-radius:1.3%;overflow:hidden;box-shadow:0 22px 64px #0b193022,0 3px 8px #0b193016;background:#0b1930}
 .identity{display:flex;flex-direction:column;background:#0b1930;color:white;padding:6.1% 5.5% 5.4% 8.55%;min-width:0}
-h1{margin:0;font-family:EdithName,Georgia,serif;font-weight:700;font-size:5.05cqw;line-height:1.15;white-space:nowrap;letter-spacing:-.12cqw}
+h1{margin:0;font-family:EdithName,Georgia,serif;font-weight:700;font-size:4.65cqw;line-height:1.15;white-space:nowrap;letter-spacing:-.12cqw}
 .role{margin:1.9cqw 0 0;color:#d5b477;font-size:2.93cqw;line-height:1.2;white-space:nowrap}
 .divider{height:1px;background:#d5b477;opacity:.8;margin:3.3cqw 0 2.3cqw}
 h2{margin:0;font-size:3.63cqw;line-height:1.2;font-weight:700}
